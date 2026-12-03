@@ -139,7 +139,7 @@ smallProjects.forEach(p => {
     card.className = "small-card";
 
     card.innerHTML = `
-        <img src="${p.image}" alt="${p.title}">
+        <div class="small-thumb"><img src="${p.image}" alt="${p.title}"></div>
         <h3>${p.title}</h3>
         <p>${p.description}</p>
         <p class="small-hackatime" style="display: none"></p>
