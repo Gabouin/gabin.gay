@@ -6,7 +6,7 @@ const photoFolders = [
   {
     id: "saint-leu",
     name: "Saint-Leu",
-    covers: ["papaya-tree-in-my-garden", "hibiscus-flowers", "under-saint-leus-bridge"],
+    covers: ["papaya-tree-in-my-garden", "is-the-water-gray-because-the-sky-is-gray", "hibiscus-flowers"],
   },
   {
     id: "albi",
@@ -34,6 +34,17 @@ const photos = [
     date: "2026-12",
     camera: "Fujifilm xt30 III",
     film: "Portra 400 film simulation",
+    width: 6240,
+    height: 4160,
+  },
+  {
+    id: "is-the-water-gray-because-the-sky-is-gray",
+    folder: "saint-leu",
+    title: "Is the water gray because the sky is gray?",
+    place: "Saint-Leu, Reunion",
+    date: "2026-12",
+    camera: "Fujifilm xt30 III",
+    film: "Aeris black and white",
     width: 6240,
     height: 4160,
   },
