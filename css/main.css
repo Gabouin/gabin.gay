@@ -350,7 +350,54 @@ p.about {
   transition: transform 0.7s cubic-bezier(.3,.7,.2,1);
 }
 .paper {
-  background: url(../images/illustrations/newspaper.png) center / 100% 100% no-repeat #fff;
+  background: url(../images/illustrations/box-orange.png) center / 100% 100% no-repeat #fff;
+  container-type: size;
+}
+/* the front page, sized on the width of the paper. It is there twice, one for each half. */
+.news {
+  position: absolute;
+  inset: 8cqw 11cqw 9cqw;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: #2b2b2b;
+  line-height: 1.15;
+}
+.news-name {
+  font-size: 16.5cqw;
+  font-weight: bold;
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+  padding-bottom: 2cqw;
+  border-bottom: 1.2cqw solid #FFCB8F;
+}
+.news-title {
+  margin-top: 5cqw;
+  font-size: 9cqw;
+  font-weight: bold;
+}
+.news-text {
+  margin-top: 3cqw;
+  padding-bottom: 5cqw;
+  border-bottom: 0.7cqw dashed #FFCB8F;
+  columns: 2;
+  column-gap: 4cqw;
+  height: 53.7cqw;
+  flex-shrink: 0;
+  overflow: hidden;
+  font-size: 5cqw;
+  line-height: 1.2;
+  color: rgb(95, 95, 95);
+}
+.news img {
+  width: 66cqw;
+  margin: auto;
+}
+/* square paper on phones: only the first article */
+@container (min-aspect-ratio: 4/5) {
+  .news-text { height: 24.5cqw; padding: 0; border: none; }
+  .news-text ~ * { display: none; }
 }
 
 .paper::after {
