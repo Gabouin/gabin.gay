@@ -7,5 +7,8 @@
   },
   "dependencies": {
     "marked": "^16.0.0"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
   }
 }
