@@ -449,6 +449,9 @@ a.box:active {
 
 
 
+/* my font has no accents: these draw them closer to it than a serif */
+.gallery-page { font-family: "Gaybins-font", "Chalkboard SE", "Comic Sans MS", cursive; }
+
 .folders-view,
 .folder-view {
   grid-column: 1 / -1;
