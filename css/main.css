@@ -600,6 +600,9 @@ a.box:active {
   outline: 3px dashed rgb(95, 95, 95);
   outline-offset: 3px;
 }
+.gallery-page main .folder:focus-visible,
+.gallery-page main .photo:focus-visible,
+.viewer .strip-photo:focus-visible { outline: none; }
 body.folder-open .flower {
   opacity: 0;
   pointer-events: none;
@@ -830,9 +833,11 @@ html.viewer-open { overflow: hidden; }
 }
 .strip-photo:first-child { margin-left: auto; }
 .strip-photo:last-child { margin-right: auto; }
-.strip-photo:hover { opacity: 0.85; }
+.strip-photo:hover,
+.strip-photo:focus-visible { opacity: 0.85; }
+.strip-photo.active,
+.strip-photo.active:focus-visible { opacity: 1; }
 .strip-photo.active {
-  opacity: 1;
   transform: translateY(-3px);
   box-shadow: 0 0 0 3px #FFCB8F;
 }
