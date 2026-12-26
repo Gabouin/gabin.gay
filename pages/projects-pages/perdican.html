@@ -7,16 +7,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="keywords"
-      content="Gabin, Tavernier, Reunion, Aerospace, Hardware, Hack Club, Projects"
+      content="Gabin, Tavernier, Perdican, STM32, Devboard, IMU, KiCad, Hardware, Hack Club"
     />
     <meta
       name="description"
-      content="Hayo ! Here are displayed my projects ! Please go through the main page first !"
+      content="Perdican is a tiny STM32 devboard with an IMU already on it. Here is how I made it, and what I would change for the V2 !"
     />
     <title>Perdican - Project</title>
-    <link rel="stylesheet" href="../../css/main.css?v=8" />
+    <link rel="stylesheet" href="../../css/main.css?v=9" />
   </head>
-  <body class="projects-page">
+  <body class="project-page">
       <div id="header">
         <nav class="navbar">
           <ul>
@@ -29,7 +29,7 @@
         </nav>
         <nav class="toggle-no-flower">
             <button id="ImgToggle" class="toggle-flower">
-                <img src="../../images/illustrations/no-flower.png" alt="no flower btn">
+                <img src="../../images/illustrations/no-flower.webp" alt="no flower btn">
             </button>
         </nav>
         <div class="btns">
@@ -37,3 +37,90 @@
           <a href="https://instagram.com/gabin.tvr_" class="instagram-link" target="_blank" rel="noopener noreferrer">Instagram </a>
         </div>
       </div>
+
+    <main class="project-text">
+      <a class="project-back" href="../projects.html">Back to projects</a>
+      <h1>PERDICAN</h1>
+      <p>Perdican is a STM32 devboard I designed, with an IMU (inertial movement unit) already soldered on it. It's very berry tiny (3.7 by 3.9 cm), it has 14 GPIO pins, a USB-C port and a cool silkscreen i may say (i love polishing my silkscreens).</p>
+      <p class="project-text-links">
+        <a href="https://www.youtube.com/watch?v=C2K3zAZ9T1s" class="photos-link" target="_blank" rel="noopener noreferrer">Watch the demo</a>
+        <a href="https://github.com/gabouin/perdican" class="projects-link" target="_blank" rel="noopener noreferrer">Github repo</a>
+      </p>
+
+      <video id="perdican-video" class="project-video" src="../../images/projects/perdican.mp4" poster="../../images/projects/perdican.webp" width="1600" height="900" muted loop playsinline aria-label="3D render of the Perdican board spinning"></video>
+
+      <h2>What is it for?</h2>
+      <p>A devboard is basically just a MCU (microcontroller unit) with everything it needs to run around it, so you can plug it into your computer and start making hardware projects with it without designing a whole PCB first. Most of the time, i use it to draft small electronics projects on a breadbord, instead of using an arduino for it. The MCU I used is a STM32G431: it runs at 170 MHz (an Arduino Uno runs at 16 just so you know how Perdican is fast (and better than an arduino lol)).</p>
+      <p>The IMU is the chip that feels the movement of the board. It has an accelerometer, a gyroscope and a temperature module. For example, if you're making a drone, a balancing robot etc, you don't need to buy a separate module and wire it, you can just use Perdican as the microcontroller of your project, as it already has this module integrated.</p>
+      <p>I also added a LED and a button that you can program, so you can test some code and verify the board works. That's how my first program on this board was to make the LED blink.</p>
+
+      <table class="project-specs">
+        <tr><th>Brain</th><td>STM32G431CBT6, 170 MHz, 128 KB of flash</td></tr>
+        <tr><th>IMU</th><td>LSM6DS3TR-C, 6 axis</td></tr>
+        <tr><th>Pins</th><td>14 GPIO, plus 4 pins for debugging</td></tr>
+        <tr><th>Buttons</th><td>BOOT, RESET and one for you (PA2)</td></tr>
+        <tr><th>LEDs</th><td>5V, 3V3 and one for you (PA3)</td></tr>
+        <tr><th>Power</th><td>USB-C</td></tr>
+      </table>
+
+      <h2>I wanted it to look good</h2>
+      <p>Most of the devboards you can find out there look like the engineer didn't care about the silkscreen (the white drawings on the PCB). You might say that there is no reason to care about it and it's a waste of time but i believe this exact detail is what can make a difference in the way people perceive your project. I made mine in Figma, all in pixel art. There's the name, the version, my username and a tiny QR code (going to my old website sob) on the front, the Hack Club flag just above the USB-C port, and the logo of the project, a big P, on the back.</p>
+      <div class="project-pair">
+        <img src="../../images/projects/perdican/front.webp" width="636" height="693" loading="lazy" alt="Render of the front of the board, black with white pixel art" />
+        <img src="../../images/projects/perdican/back.webp" width="652" height="694" loading="lazy" alt="Render of the back of the board, with a big pixelated P" />
+      </div>
+      <p>The spinning render at the top of this page was made in Blender, it was my first time using this software and it's absolutely awesome. I played several hours with the 3D components, the textures, the lights and the animations to get this awesome result. The .blend file is in the repo if you want to play with it.</p>
+
+      <h2>The PCB</h2>
+      <p>I fully made the schematic and PCB in KiCad (KiCad > EasyEDA). The board only has 2 layers because it's cheaper than 4 and the design isn't this huge so 4 layers would have been a bit overkill. Because of this, all of the tracks have to share the front (in red) and the back (in blue). It gets pretty clogged on the right, around the IMU, but i managed to organize it well enough to make it work! The green ones are the two USB data tracks, they go straight from the port to the STM32 and both are the same lenght so the USB signal is well balanced (it's quite important yep).</p>
+      <div class="project-pair">
+        <img src="../../images/projects/perdican/tracks.webp" width="611" height="640" loading="lazy" alt="The tracks of the PCB in KiCad, red on the front and blue on the back" />
+        <a href="../../images/projects/perdican/schematic.webp" target="_blank" rel="noopener"><img src="../../images/projects/perdican/schematic.webp" width="1077" height="875" loading="lazy" alt="The schematic in KiCad, click to see it bigger" /></a>
+      </div>
+      <p>One thing turned out really well: PA6, PA7, PB0 and PB1 are next to each other on the left header and they can all do PWM (Pulse Width Modulation) from the same timer. This means that you can control 4 servos with 4 pins in a row!</p>
+
+      <h2>The 2 dollar board that costs 18 (fuck my design)</h2>
+      <p>JLCPCB's quote to manufacture my PCB was 18.31 dollars for 5 boards (MOQ). The PCB itself was 2$ and the other 16.31 was for "via covering", because my vias (the small holes that connect the front to the back of the PCB) are too small and the factory need to be extra careful for it, which is costly. So if you're designing your first PCB, please use bigger vias.</p>
+      <p>I even wrote in the README that I wasn't going to order this one and that I'd wait for the V2. Anyway, here it is in my hand:</p>
+      <p>EDIT: I actually ordered it because after a second quotation, the via covering fee went back to 0$ (i really don't know why but let's go!!)</p>
+      <img class="project-photo" src="../../images/projects/perdican/in-hand.webp" width="854" height="838" loading="lazy" alt="The real Perdican board held in my hand" />
+
+      <h2>You can "talk" to it</h2>
+      <p>With the firmware on it, the board shows up as a serial port when you plug it in. Open a terminal, type help and it lists the commands available! A few of the commands are:</p>
+<pre>led toggle      LED on or off
+imu             one IMU reading
+imu stream      keep reading it
+gpio PB0 read   read a pin
+gpio PB0 out 1  turn a pin on
+pins            list the pins</pre>
+      <img class="project-photo" src="../../images/projects/perdican/plugged-in.webp" width="614" height="576" loading="lazy" alt="The board plugged in, with its LEDs on, in front of a screen showing the console" />
+      <p>You don't need a debugger to put your own code on it, just use the USB-C port. Hold BOOT, press RESET, let go of BOOT, and it's ready to be flashed (yea i've made it easy lol).</p>
+      <p>Also, you won't find a crystal (the part that gives the clock) on this board, because the STM32 already has its own clocks inside. They're a bit less precise than a crystal and USB is picky about that, so the firmware uses the signal your computer sends over USB to keep the clock right.</p>
+
+      <h2>What has to change in the V2</h2>
+      <ul> 
+        <li>Bigger vias (or not if JLCPCB keep offering me vias covering fees).</li>
+        <li>VBAT has to be connected to 3V3. On the V1 there's only a capacitor between them.</li>
+        <li>A reset pin on the debug header because for now you have to press the button yourself.</li>
+        <li>More pins! 13 pins of the STM32 aren't connected to any header right now, which is a bit of a waste.</li>
+      </ul>
+      <p>If you want something else on it (wifi? a battery?), <a href="https://github.com/gabouin/perdican/issues" class="hc-link" target="_blank" rel="noopener noreferrer">open an issue</a> and tell me.</p>
+
+      <h2>Make your own</h2>
+      <p>Everything is on <a href="https://github.com/gabouin/perdican" class="projects-link" target="_blank" rel="noopener noreferrer">the repo</a> under the MIT license: the KiCad files, the gerbers, the list of parts and the firmware. Order it, change it, put your own drawing on the back. And if you do make one, send me a picture!</p>
+    </main>
+
+    <img src="../../images/illustrations/blue-flower.webp" alt="blue pastel flower" class="flower blue-flower" />
+    <img src="../../images/illustrations/multicolor flower 2.webp" alt="multicolor pastel flower" class="flower multicolor-flower2" />
+
+    <script>
+      const video = document.getElementById("perdican-video");
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) video.controls = true;
+      else video.play().catch(() => { video.controls = true; });
+    </script>
+    <script src="../../js/script.js?v=2"></script>
+    <footer class="pagering-footer">
+      <span id="commit-info" class="commit-info">Loading last commit...</span>
+    </footer>
+  </body>
+</html>
