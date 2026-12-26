@@ -43,7 +43,7 @@ A cute space for me to showcase my projects, my photos, what i do in my life. Yo
 ### Features
 
 - **Animated boxes** on the home page that reveal my pictures and projects on hover
-- **Photography gallery** with picture details on hover
+- **Photography gallery** sorted in folders, with picture details on hover and a big view you can swipe
 - **Hand-drawn** cute flowers all over the website, you ca drag and throw them, they'll bounce everywhere!
 -**Hand-drawn** custom font, visible all over the website.
 - **Markdown-rendered article page** thanks to a js script that transform the md written article in html
@@ -53,14 +53,14 @@ A cute space for me to showcase my projects, my photos, what i do in my life. Yo
 
 ## Getting Started
 
-To run the site locally you only need [Node.js](https://nodejs.org) (for the blog build).
+To run the site locally you only need [Node.js](https://nodejs.org) (for the blog build and the photo admin).
 
 ```sh
 # 1. clone the repo
 git clone https://github.com/Gabouin/gabin.gay.git
 cd gabin.gay
 
-# 2. install the dependencies (only needed for the blog build)
+# 2. install the dependencies (only needed for the blog build and the photo admin)
 npm install
 
 # 3. serve the site from the repo root
@@ -78,6 +78,14 @@ npm run build
 ```
 
 This generates a `.html` file next to each `.md` file.
+
+### Adding photos
+
+```sh
+npm run photos
+```
+
+This opens a small local admin to add, sort and publish photos. The full guide is in [docs/photos.md](docs/photos.md).
 
 ## Pages
 
@@ -113,10 +121,12 @@ This generates a `.html` file next to each `.md` file.
 - `pages/posts/` blog articles: Markdown sources (`.md`) and the HTML generated from them
 - `pages/projects-pages/` one detail page per project
 - `css/main.css` the single stylesheet for the whole site
-- `js/` scripts: `script.js` (shared behaviour), `projects.js` and `projects-data.js` (projects page), `build.js` (Markdown to HTML for the blog)
+- `js/` scripts: `script.js` (shared behaviour), `projects.js` and `projects-data.js` (projects page), `photos.js` and `photos-data.js` (photos page), `build.js` (Markdown to HTML for the blog)
+- `tools/photos/` the local photo admin, the site itself never uses it
+- `docs/` guides
 - `fonts/` custom font
-- `images/` site assets (`analog/` photos, `illustrations/` flowers and badges, `projects/` project images, `readme/` screenshots used in this README)
-- `package.json` npm dependencies and the `build` script
+- `images/` site assets (`photos/` light versions of the gallery photos, `analog/` home page photos, `illustrations/` flowers and badges, `projects/` project images, `readme/` screenshots used in this README)
+- `package.json` npm dependencies and the `build` and `photos` scripts
 - `CNAME` custom domain for GitHub Pages
 
 ## Contributing
