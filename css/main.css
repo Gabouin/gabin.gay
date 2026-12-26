@@ -523,6 +523,16 @@ a.box:active {
   font-size: 1.15em;
 }
 
+.folders-note {
+  max-width: 34em;
+  margin: 1em auto 2em;
+  padding: 0 1em;
+  text-align: center;
+  font-size: 1.2em;
+  line-height: 1.4;
+  color: rgb(95, 95, 95);
+}
+
 .folder-view { padding: 0 var(--page-gutter); }
 .folder-view .photo-title {
   margin: 0 0 0.7em;
