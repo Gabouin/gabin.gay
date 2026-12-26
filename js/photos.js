@@ -327,7 +327,8 @@ function makeSlide(index) {
 }
 
 function sizeSlide(slide, photo) {
-    const side = window.innerWidth <= 600 ? 10 : 90;
+    const sideways = window.innerHeight <= 500 && window.innerWidth > window.innerHeight;
+    const side = sideways ? 56 : window.innerWidth <= 600 ? 10 : 90;
     const largest = Math.min(1, 2048 / Math.max(photo.width, photo.height));
     const scale = Math.min(
         largest,
