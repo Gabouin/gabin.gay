@@ -3,12 +3,15 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "node js/build.js"
+    "build": "node js/build.js",
+    "photos": "node tools/photos/server.js"
   },
   "dependencies": {
     "marked": "^16.0.0"
   },
   "devDependencies": {
+    "aws4fetch": "^1.0.20",
+    "exiftool-vendored": "^39.6.0",
     "sharp": "^0.35.6"
   }
 }

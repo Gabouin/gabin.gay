@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Photo admin</title>
+    <link rel="icon" href="/preview/favicon.ico" />
+    <link rel="stylesheet" href="/admin.css" />
+    <script src="/admin.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <h1>Photo admin</h1>
+      <button id="add" class="yellow">Add photos</button>
+      <input id="files" type="file" multiple accept=".jpg,.jpeg,.png,.tif,.tiff" hidden />
+      <a id="preview" class="button" href="/preview/pages/photos.html" target="_blank" rel="noopener">Preview the page</a>
+      <button id="publish" class="blue">Publish</button>
+      <button id="send-all" hidden>Send the missing originals</button>
+      <p id="message" role="status"></p>
+    </header>
+
+    <div class="columns">
+      <main>
+        <ul id="uploads"></ul>
+        <p class="help">
+          Click photos to select them, or drop new ones anywhere on the page. Drag a photo to move it,
+          or press Shift and the left or right arrow on it. For a folder, drag its name or press Shift and the up or down arrow.
+        </p>
+        <button id="reset-folders" class="link" hidden>Put the folders back in the default order</button>
+        <div id="folders"></div>
+      </main>
+
+      <aside>
+        <form id="editor" hidden>
+          <h2 id="editor-title"></h2>
+          <img id="editor-image" alt="" />
+          <label id="title-field">Title <input name="title" autocomplete="off" /></label>
+          <label>Place <input name="place" list="places" autocomplete="off" /></label>
+          <label>Folder <input name="folder" list="folder-names" autocomplete="off" /></label>
+          <label>Date <input name="date" list="dates" autocomplete="off" placeholder="2026-01-19, 2026-01 or 2026" /></label>
+          <button type="button" id="use-date" class="link" hidden></button>
+          <label>Camera <input name="camera" list="cameras" autocomplete="off" /></label>
+          <label>Film <input name="film" list="films" autocomplete="off" /></label>
+          <p id="font-warning" class="warning" hidden></p>
+          <p class="help">Nothing is required. It saves when you leave a field or press Enter.</p>
+          <div class="buttons">
+            <button type="button" id="make-published" class="blue">Put on the site</button>
+            <button type="button" id="make-draft">Back to draft</button>
+            <button type="button" id="cover">Use as cover</button>
+            <button type="button" id="delete" class="pink">Delete</button>
+          </div>
+          <p id="original-state" class="help"></p>
+          <div class="buttons">
+            <button type="button" id="send">Send the original</button>
+            <button type="button" id="unsend">Remove the original from R2</button>
+          </div>
+          <datalist id="places"></datalist>
+          <datalist id="folder-names"></datalist>
+          <datalist id="dates"></datalist>
+          <datalist id="cameras"></datalist>
+          <datalist id="films"></datalist>
+        </form>
+        <p id="no-selection" class="help">Select a photo to edit it.</p>
+      </aside>
+    </div>
+
+    <dialog id="dialog">
+      <form method="dialog">
+        <h2 id="dialog-title"></h2>
+        <p id="dialog-text"></p>
+        <ul id="dialog-list"></ul>
+        <label id="dialog-field">Commit message <input id="dialog-input" autocomplete="off" /></label>
+        <div class="buttons">
+          <button value="" id="dialog-no">Cancel</button>
+          <button value="yes" id="dialog-yes"></button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

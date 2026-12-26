@@ -1,0 +1,133 @@
+@font-face {
+  font-family: "Gaybins-font";
+  src: url("/preview/fonts/GaybinsFont-Regular.ttf") format("truetype");
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  padding: 0 2rem 4rem;
+  font-family: "Gaybins-font", "Comic Sans MS", "Chalkboard SE", sans-serif;
+  font-size: 1.15rem;
+  color: rgb(95, 95, 95);
+  background: white;
+}
+body.dropping { outline: 4px dashed #b0e9ff; outline-offset: -12px; }
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 0;
+  background: white;
+}
+h1 { margin: 0 1rem 0 0; font-size: 1.8rem; }
+h2 { margin: 0 0 0.6rem; font-size: 1.4rem; }
+#message { flex-basis: 100%; min-height: 1.4em; margin: 0; white-space: pre-wrap; }
+#message.error { color: #b3261e; }
+
+button, .button, input {
+  font: inherit;
+  color: inherit;
+}
+button, .button {
+  padding: 0.3rem 0.9rem;
+  border: 2px solid rgb(219, 217, 217);
+  border-radius: 10px;
+  background: white;
+  text-decoration: none;
+  cursor: pointer;
+}
+button:hover, .button:hover { border-color: rgb(150, 150, 150); }
+button:disabled { opacity: 0.5; cursor: default; }
+.yellow { background: #FEF7C5; border-color: #FEF7C5; }
+.blue { background: #d4f3ff; border-color: #d4f3ff; }
+.pink { background: #ffcbf6; border-color: #ffcbf6; }
+.link {
+  padding: 0;
+  border: none;
+  background: none;
+  text-decoration: underline dashed #FFCB8F 2px;
+  text-underline-offset: 3px;
+}
+.link:hover { text-decoration-style: wavy; }
+:focus-visible { outline: 3px dashed rgb(95, 95, 95); outline-offset: 2px; }
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 2rem;
+  align-items: start;
+}
+aside {
+  position: sticky;
+  top: 6.5rem;
+  max-height: calc(100vh - 7.5rem);
+  overflow-y: auto;
+  padding: 1rem;
+  border: 4px solid #FEF7C5;
+  border-radius: 15px;
+}
+.help { margin: 0.5rem 0; font-size: 1rem; }
+.warning { padding: 0.4rem 0.6rem; border-radius: 10px; background: #FEF7C5; font-size: 1rem; }
+
+label { display: block; margin-top: 0.5rem; }
+input {
+  width: 100%;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid rgb(162, 161, 161);
+  border-radius: 8px;
+}
+#editor-image { display: block; max-width: 100%; max-height: 170px; margin: 0 auto; border-radius: 10px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
+
+.folder { margin-top: 1.6rem; }
+.folder-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.8rem; margin-bottom: 0.5rem; }
+.folder-head h2 { margin: 0; cursor: grab; border-radius: 8px; }
+.photos { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.photo {
+  position: relative;
+  display: block;
+  height: 150px;
+  padding: 0;
+  border: 4px solid white;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #FFF4FD;
+}
+.photo img { display: block; height: 100%; border-radius: 10px; pointer-events: none; }
+.photo.draft img { opacity: 0.45; }
+.photo[aria-pressed="true"] { border-color: #FFCB8F; }
+.photo.over { border-color: #b0e9ff; }
+.tag {
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  padding: 0 0.4rem;
+  border-radius: 8px;
+  background: white;
+  font-size: 0.9rem;
+}
+.tag.cover { left: auto; right: 4px; background: #FEF7C5; }
+.folder.over .folder-head { box-shadow: 0 -4px 0 #b0e9ff; }
+
+#uploads { margin: 0; padding: 0; list-style: none; }
+#uploads li { display: flex; gap: 0.8rem; align-items: center; margin-bottom: 0.3rem; }
+#uploads .error { color: #b3261e; }
+progress { width: 160px; accent-color: #8cdeff; }
+
+dialog { width: min(560px, 92vw); padding: 1.4rem; border: 4px solid #d4f3ff; border-radius: 15px; color: inherit; }
+dialog::backdrop { background: rgba(255, 255, 255, 0.75); }
+#dialog-list { max-height: 45vh; overflow-y: auto; padding-left: 1.2rem; }
+#dialog-text { white-space: pre-wrap; }
+
+@media (max-width: 900px) {
+  .columns { grid-template-columns: minmax(0, 1fr); }
+  aside { position: static; max-height: none; order: -1; }
+}

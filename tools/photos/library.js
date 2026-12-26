@@ -4,6 +4,8 @@
 const path = require('path');
 const fs = require('fs/promises');
 const crypto = require('crypto');
+const vm = require('vm');
+const { VERSIONS, versionPath, makeVersions } = require('./images');
 
 const rootDir = path.resolve(__dirname, '..', '..');
 const libraryDir = path.join(rootDir, 'photos-library');
@@ -12,7 +14,9 @@ const PATHS = {
   root: rootDir,
   library: path.join(libraryDir, 'library.json'),
   originals: path.join(libraryDir, 'originals'),
-  drafts: path.join(libraryDir, 'drafts'),
+  web: path.join(libraryDir, 'web'),
+  incoming: path.join(libraryDir, 'incoming'),
+  trash: path.join(libraryDir, 'trash'),
   published: path.join(rootDir, 'images', 'photos'),
   data: path.join(rootDir, 'js', 'photos-data.js'),
 };
@@ -21,17 +25,34 @@ const NO_FOLDER = { id: 'somewhere', name: 'Somewhere' };
 
 // library.photos is kept in the order the photos were added.
 // photoOrder, folderOrder and covers only exist when I chose them by hand.
-function emptyLibrary() {
-  return { version: 1, folders: [], photos: [] };
-}
-
 async function loadLibrary() {
   try {
     return JSON.parse(await fs.readFile(PATHS.library, 'utf8'));
   } catch (error) {
-    if (error.code === 'ENOENT') return emptyLibrary();
+    if (error.code === 'ENOENT') return rebuildLibrary();
     throw error;
   }
+}
+
+function parseData(source) {
+  return vm.runInNewContext(`${source}\n;({ photoOriginals, photoFolders, photos })`, {}, { timeout: 1000 });
+}
+
+// On a new computer photos-library/ isn't there: start again from what is
+// published. The drafts and the original files can't be guessed.
+async function rebuildLibrary() {
+  const source = await fs.readFile(PATHS.data, 'utf8').catch(() => '');
+  if (!source) return { version: 1, folders: [], photos: [] };
+  const data = JSON.parse(JSON.stringify(parseData(source)));
+  return {
+    version: 1,
+    originalsUrl: data.photoOriginals,
+    folderOrder: data.photoFolders.map(f => f.id),
+    folders: data.photoFolders.map(f => ({
+      ...f, photoOrder: data.photos.filter(p => p.folder === f.id).map(p => p.id),
+    })),
+    photos: data.photos.map(p => ({ ...p, published: true, fixedId: true })),
+  };
 }
 
 // Write next to the file then rename, so a crash never leaves half a file.
@@ -84,17 +105,16 @@ function applyOrder(items, order) {
   return [...items].sort((a, b) => (rank.get(a.id) ?? -1) - (rank.get(b.id) ?? -1));
 }
 
-// Published folders in display order, each with its photos in display order.
-function publishedFolders(library) {
+// Folders in display order, each with its photos in display order.
+function orderedFolders(library, photos) {
   const known = library.folders.some(f => f.id === NO_FOLDER.id)
     ? library.folders
     : [...library.folders, NO_FOLDER];
 
-  const published = library.photos.filter(p => p.published);
   const folders = known
     .map(folder => {
-      const photos = published.filter(p => (p.folder || NO_FOLDER.id) === folder.id).sort(newestFirst);
-      return { ...folder, photos: applyOrder(photos, folder.photoOrder) };
+      const inside = photos.filter(p => (p.folder || NO_FOLDER.id) === folder.id).sort(newestFirst);
+      return { ...folder, photos: applyOrder(inside, folder.photoOrder) };
     })
     .filter(folder => folder.photos.length > 0);
 
@@ -110,6 +130,17 @@ function publishedFolders(library) {
   ];
 }
 
+function publishedFolders(library) {
+  return orderedFolders(library, library.photos.filter(p => p.published));
+}
+
+// The covers I chose, then the first photos of the folder to make a pile of 3.
+function pickCovers(folder) {
+  const ids = folder.photos.map(p => p.id);
+  const chosen = (folder.covers || []).filter(id => ids.includes(id));
+  return [...new Set([...chosen, ...ids])].slice(0, 3);
+}
+
 function formatEntry(entry) {
   const lines = Object.entries(entry)
     .filter(([, value]) => value !== undefined && value !== '' && value !== null)
@@ -123,19 +154,19 @@ function formatEntry(entry) {
 }
 
 // Where the originals can be downloaded, with a / at the end. Empty without R2.
-function originalsUrl() {
-  const url = (process.env.R2_PUBLIC_URL || '').trim();
+function originalsUrl(library) {
+  const url = (process.env.R2_PUBLIC_URL || library.originalsUrl || '').trim();
   return url && url.replace(/\/*$/, '/');
 }
 
 function renderData(library) {
   const folders = publishedFolders(library);
 
-  const folderEntries = folders.map(({ id, name, covers, photos }) => {
-    const ids = photos.map(p => p.id);
-    const chosen = (covers || []).filter(cover => ids.includes(cover));
-    return { id, name, covers: (chosen.length ? chosen : ids).slice(0, 3) };
-  });
+  const base = originalsUrl(library);
+
+  const folderEntries = folders.map(folder => ({
+    id: folder.id, name: folder.name, covers: pickCovers(folder),
+  }));
 
   const photoEntries = folders.flatMap(folder => folder.photos.map(p => ({
     id: p.id,
@@ -147,12 +178,12 @@ function renderData(library) {
     film: p.film,
     width: p.width,
     height: p.height,
-    original: p.original || undefined,
+    original: base ? p.original : undefined,
   })));
 
   return `// Generated by the photo admin (npm run photos), better not to edit it by hand.
 // The order here is the order on the page.
-const photoOriginals = ${JSON.stringify(originalsUrl())};
+const photoOriginals = ${JSON.stringify(base)};
 
 const photoFolders = [
 ${folderEntries.map(formatEntry).join('\n')}
@@ -164,11 +195,43 @@ ${photoEntries.map(formatEntry).join('\n')}
 `;
 }
 
-function writeData(library) {
-  return writeSafely(PATHS.data, renderData(library), path.join(libraryDir, 'photos-data.js.bak'));
+function exists(file) {
+  return fs.access(file).then(() => true, () => false);
+}
+
+// Makes js/photos-data.js and images/photos/ match the library. Safe to run again
+// after a crash. Every light version also stays in photos-library/web/.
+async function syncSite(library) {
+  await fs.mkdir(PATHS.web, { recursive: true });
+  await fs.mkdir(PATHS.published, { recursive: true });
+  const wanted = new Set();
+  for (const photo of library.photos.filter(p => p.published)) {
+    for (const version of Object.keys(VERSIONS)) {
+      const kept = versionPath(PATHS.web, photo.id, version);
+      const live = versionPath(PATHS.published, photo.id, version);
+      wanted.add(path.basename(live));
+      if (!await exists(kept) && !await exists(live)) {
+        if (!photo.file) throw new Error(`The images of ${photo.id} are missing, get images/photos/ back from Git.`);
+        await makeVersions(path.join(PATHS.originals, photo.file), photo.id, PATHS.web);
+      }
+      if (!await exists(kept)) await copySafely(live, kept);
+      if (!await exists(live)) await copySafely(kept, live);
+    }
+  }
+  await writeSafely(PATHS.data, renderData(library), path.join(libraryDir, 'photos-data.js.bak'));
+
+  for (const file of await fs.readdir(PATHS.published)) {
+    if (/\.webp(\.tmp)?$/.test(file) && !wanted.has(file)) await fs.unlink(path.join(PATHS.published, file));
+  }
+}
+
+async function copySafely(from, to) {
+  await fs.copyFile(from, `${to}.tmp`);
+  await fs.rename(`${to}.tmp`, to);
 }
 
 module.exports = {
-  PATHS, NO_FOLDER, loadLibrary, saveLibrary, writeSafely, sha256,
-  slugify, uniqueId, publishedFolders, renderData, writeData,
+  PATHS, NO_FOLDER, loadLibrary, saveLibrary, parseData, sha256, exists,
+  slugify, uniqueId, orderedFolders, publishedFolders, pickCovers,
+  originalsUrl, renderData, syncSite,
 };
