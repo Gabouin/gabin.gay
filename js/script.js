@@ -29,25 +29,53 @@ window.addEventListener('load', () => {
     };
   });
 
+  // The photos page switches between a short and a long view. scrollHeight counts
+  // the flowers too, so there a flower left at the bottom would keep it long.
+  const isGallery = document.body.classList.contains('gallery-page');
+
+  function pageHeight() {
+    const root = document.documentElement;
+    return isGallery ? Math.max(root.offsetHeight, root.clientHeight) : root.scrollHeight;
+  }
+
+  function place(f) {
+    f.el.style.transform =
+      `translate(${f.x}px, ${f.y}px) rotate(${f.angle}deg)`;
+  }
+
   // Lazy-loaded images make the page taller after load; the flowers' %-based
-  // positions were frozen against the short page, so rescale them as it grows.
-  let prevH = document.documentElement.scrollHeight;
-  new ResizeObserver(() => {
-    const newH = document.documentElement.scrollHeight;
-    if (newH > prevH && prevH > 0) {
+  // positions were frozen against the short page, so rescale them as it grows
+  // (and as it shrinks, on the photos page).
+  let prevH = pageHeight();
+  function followHeight() {
+    const newH = pageHeight();
+    if ((newH > prevH || isGallery) && prevH > 0) {
       const k = newH / prevH;
       for (const f of flowers) if (!f.dragging) f.y *= k;
+      if (isGallery && newH !== prevH) flowers.forEach(place);
     }
     prevH = newH;
-  }).observe(document.body);
+  }
+  new ResizeObserver(followHeight).observe(document.body);
 
   let last = performance.now();
 
   function tick(now) {
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
+
+    // No flowers inside a folder: they wait for the folders to come back.
+    if (document.body.classList.contains('folder-open')) {
+      requestAnimationFrame(tick);
+      return;
+    }
+
+    // The observer runs after this frame, too late: the flowers would hit the
+    // new bottom of the page before being moved up.
+    if (isGallery) followHeight();
+
     const W = document.documentElement.clientWidth;
-    const H = document.documentElement.scrollHeight;
+    const H = pageHeight();
 
     for (const f of flowers) {
       f.w = f.el.offsetWidth;
@@ -71,8 +99,7 @@ window.addEventListener('load', () => {
         }
       }
 
-      f.el.style.transform =
-        `translate(${f.x}px, ${f.y}px) rotate(${f.angle}deg)`;
+      place(f);
     }
 
     requestAnimationFrame(tick);
