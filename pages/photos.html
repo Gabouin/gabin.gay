@@ -5,7 +5,10 @@
     <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
     <link rel="stylesheet" href="../css/main.css?v=2" />
     <script src="../js/script.js?v=2" defer></script>
-    <script src="../js/photos-data.js?v=2" defer></script>
+    <script>
+      // The list changes each time I publish: a new address every 5 minutes skips the old copies.
+      document.write(`<script src="../js/photos-data.js?t=${Math.floor(Date.now() / 300000)}" defer><\/script>`);
+    </script>
     <script src="../js/photos.js?v=2" defer></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
