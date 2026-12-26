@@ -2,6 +2,7 @@ let current=0;
 
 const card = document.getElementById("project-card");
 const img = document.getElementById("project-image");
+const video = document.getElementById("project-video");
 const title = document.getElementById("project-title");
 const desc = document.getElementById("project-description");
 const demo = document.getElementById("demo-link");
@@ -31,9 +32,32 @@ function setLink(el, url) {
     }
 }
 
+const lessMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+// The image shows right away, the video takes its place once it is ready to play.
+function renderVideo(p) {
+    const wanted = p.video && !lessMotion.matches;
+    img.style.display = '';
+    video.style.display = 'none';
+    if (!wanted) {
+        video.pause();
+        return;
+    }
+    if (video.getAttribute("src") !== p.video) video.src = p.video;
+    video.setAttribute("aria-label", p.title);
+    video.play().catch(() => {}); // refused by the browser: the image stays
+}
+
+video.addEventListener("playing", () => {
+    if (projects[current].video !== video.getAttribute("src")) return;
+    video.style.display = '';
+    img.style.display = 'none';
+});
+
 function renderProject(p) {
     img.src = p.image;
     img.alt = p.title;
+    renderVideo(p);
     title.textContent = p.title;
     desc.textContent = p.description;
     setLink(demo, p.demo);
@@ -92,6 +116,7 @@ function showProject(index) {
         swapCard(() => {
             renderProject(p);
             updateNavState();
+            preloadNeighbours();
         }, direction);
     });
 }
@@ -127,11 +152,13 @@ async function loadHackatime(names) {
 
 renderProject(projects[current]);
 
-// Warm the cache for the other projects once the page has loaded (heaviest last).
-window.addEventListener('load', () => {
-    projects.slice().sort((a, b) => (a.image.endsWith('.gif') ? 1 : 0) - (b.image.endsWith('.gif') ? 1 : 0))
-        .forEach(p => preloadImage(p.image));
-});
+// Only the previous and the next project, the others load when we get closer.
+function preloadNeighbours() {
+    for (const step of [1, -1]) {
+        preloadImage(projects[(current + step + projects.length) % projects.length].image);
+    }
+}
+window.addEventListener('load', preloadNeighbours);
 
 
 smallProjects.forEach(p => {
@@ -139,7 +166,7 @@ smallProjects.forEach(p => {
     card.className = "small-card";
 
     card.innerHTML = `
-        <div class="small-thumb"><img src="${p.image}" alt="${p.title}"></div>
+        <div class="small-thumb"><img src="${p.image}" alt="${p.title}" loading="lazy"></div>
         <h3>${p.title}</h3>
         <p>${p.description}</p>
         <p class="small-hackatime" style="display: none"></p>
