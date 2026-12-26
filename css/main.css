@@ -549,6 +549,11 @@ a.box:active {
 .folder:nth-child(3n+2):focus-visible .folder-label { text-decoration: underline dashed #ffcbf6 3px; }
 .folder:nth-child(3n):hover .folder-label,
 .folder:nth-child(3n):focus-visible .folder-label { text-decoration: underline wavy #FFCB8F 2px; }
+/* just back from a folder, the mouse has not moved yet */
+.folders.still .folder:hover:not(:focus-visible) .stack-print {
+  transform: translate(var(--x), var(--y)) rotate(var(--turn));
+}
+.folders.still .folder:hover:not(:focus-visible) .folder-label { text-decoration: underline transparent; }
 .folder-count {
   display: block;
   font-size: 1.15em;

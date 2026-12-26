@@ -74,6 +74,13 @@ function makeImage(photo, version) {
 }
 
 
+// The Tab key goes on from here, but nothing stays lit up as if it was hovered.
+function resumeFrom(link) {
+    link.focus({ preventScroll: true });
+    link.blur();
+}
+
+
 /* ---- folders ---- */
 
 // Always the same "random" numbers for the same folder.
@@ -277,6 +284,7 @@ function showFolders() {
     openFolder = null;
     folderPhotos = [];
     folderView.hidden = true;
+    foldersEl.classList.add("still");
     foldersView.hidden = false;
     document.body.classList.remove("folder-open");
     rows.replaceChildren();
@@ -284,11 +292,17 @@ function showFolders() {
     window.scrollTo(0, foldersScroll);
 
     const link = foldersEl.children[photoFolders.indexOf(closed)];
-    if (link) link.focus({ preventScroll: true });
+    if (link) resumeFrom(link);
     if (!reducedMotion.matches) {
         foldersView.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
     }
 }
+
+// After Back the mouse is often still on the folder that was clicked: the pile
+// stays closed until the mouse really moves.
+window.addEventListener("pointermove", e => {
+    if (e.movementX || e.movementY) foldersEl.classList.remove("still");
+});
 
 folderBack.addEventListener("click", e => {
     if (opensNewTab(e)) return;
@@ -441,7 +455,7 @@ function closeViewer() {
     document.documentElement.classList.remove("viewer-open");
     document.documentElement.style.paddingRight = "";
     if (thumbnail) {
-        thumbnail.focus({ preventScroll: true });
+        resumeFrom(thumbnail);
         thumbnail.scrollIntoView({ block: "nearest" });
     }
 }
