@@ -14,7 +14,11 @@
       content="Perdican is a tiny STM32 devboard with an IMU already on it. Here is how I made it, and what I would change for the V2 !"
     />
     <title>Perdican - Project</title>
-    <link rel="stylesheet" href="../../css/main.css?v=11" />
+    <script>
+      // Flowers turned off on another page: hide them before they show.
+      try { if (localStorage.getItem("flowers") === "off") document.documentElement.classList.add("images-hidden"); } catch {}
+    </script>
+    <link rel="stylesheet" href="../../css/main.css?v=12" />
   </head>
   <body class="project-page">
       <div id="header">
@@ -118,7 +122,7 @@ pins            list the pins</pre>
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) video.controls = true;
       else video.play().catch(() => { video.controls = true; });
     </script>
-    <script src="../../js/script.js?v=2"></script>
+    <script src="../../js/script.js?v=3"></script>
     <footer class="pagering-footer">
       <span id="commit-info" class="commit-info">Loading last commit...</span>
     </footer>

@@ -3,8 +3,12 @@
   <head>
     <link rel="icon" href="../favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
-    <link rel="stylesheet" href="../css/main.css?v=11" />
-    <script src="../js/script.js?v=2" defer></script>
+    <script>
+      // Flowers turned off on another page: hide them before they show.
+      try { if (localStorage.getItem("flowers") === "off") document.documentElement.classList.add("images-hidden"); } catch {}
+    </script>
+    <link rel="stylesheet" href="../css/main.css?v=12" />
+    <script src="../js/script.js?v=3" defer></script>
     <script>
       // The list changes each time I publish: a new address every 5 minutes skips the old copies.
       document.write(`<script src="../js/photos-data.js?t=${Math.floor(Date.now() / 300000)}" defer><\/script>`);

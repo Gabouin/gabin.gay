@@ -1484,7 +1484,7 @@ body.blog-page {
   transform: scale(1.1);
 }
 
-body.images-hidden .toggle-flower img {
+.images-hidden .toggle-flower img {
   opacity: 0.5s;
 }
 
@@ -1492,7 +1492,7 @@ body.images-hidden .toggle-flower img {
   transition: opacity 0.8s ease;
 }
 
-body.images-hidden .flower {
+.images-hidden .flower {
   opacity: 0;
   pointer-events: none;
 }

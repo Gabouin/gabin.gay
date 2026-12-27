@@ -234,7 +234,28 @@ fetch(`https://api.github.com/repos/${REPO}/commits?per_page=1`)
 
 const toggle = document.getElementById("ImgToggle");
 
-toggle.addEventListener("click", () => {
-  const hidden = document.body.classList.toggle("images-hidden");
+// The choice is kept from one page to the next. Each page with flowers also reads
+// it in its <head>, so they don't show up for a moment before hiding.
+function setFlowersHidden(hidden) {
+  document.documentElement.classList.toggle("images-hidden", hidden);
   toggle.setAttribute("aria-label", hidden ? "Show flowers" : "Hide flowers");
+}
+
+function flowersHidden() {
+  try {
+    return localStorage.getItem("flowers") === "off";
+  } catch {
+    return document.documentElement.classList.contains("images-hidden");
+  }
+}
+
+toggle.addEventListener("click", () => {
+  const hidden = !document.documentElement.classList.contains("images-hidden");
+  setFlowersHidden(hidden);
+  try {
+    localStorage.setItem("flowers", hidden ? "off" : "on");
+  } catch {} // storage blocked: it only works on this page
 });
+
+// Also after Back, when the browser brings a page back as it was left.
+window.addEventListener("pageshow", () => setFlowersHidden(flowersHidden()));
