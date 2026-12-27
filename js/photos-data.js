@@ -6,7 +6,7 @@ const photoFolders = [
   {
     id: "saint-leu",
     name: "Saint-Leu",
-    covers: ["papaya-tree-in-my-garden", "is-the-water-gray-because-the-sky-is-gray", "hibiscus-flowers"],
+    covers: ["papaya-tree-in-my-garden", "is-the-water-gray-because-the-sky-is-gray", "red-hibiscus"],
   },
   {
     id: "albi",
@@ -51,16 +51,15 @@ const photos = [
     original: "is-the-water-gray-because-the-sky-is-gray.jpg",
   },
   {
-    id: "hibiscus-flowers",
+    id: "red-hibiscus",
     folder: "saint-leu",
-    title: "Hibiscus flowers",
+    title: "Red Hibiscus",
     place: "Saint-Leu, Reunion",
     date: "2026-12",
     camera: "Fujifilm xt30 III",
     film: "Kodak Gold 200 film simulation",
     width: 4160,
     height: 6240,
-    original: "hibiscus-flowers.jpg",
   },
   {
     id: "under-saint-leus-bridge",
