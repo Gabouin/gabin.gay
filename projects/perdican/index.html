@@ -1,58 +1,70 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <link rel="icon" href="../../favicon.ico" sizes="any" />
-    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="keywords"
-      content="Gabin, Tavernier, Perdican, STM32, Devboard, IMU, KiCad, Hardware, Hack Club"
-    />
-    <meta
-      name="description"
-      content="Perdican is a tiny STM32 devboard with an IMU already on it. Here is how I made it, and what I would change for the V2 !"
-    />
     <title>Perdican - Project</title>
+    <meta name="description" content="Perdican is a tiny STM32 devboard with an IMU already on it. Here is how I made it, and what I would change for the V2 !" />
+    <meta name="keywords" content="Gabin, Tavernier, Perdican, STM32, Devboard, IMU, KiCad, Hardware, Hack Club" />
+    <meta property="og:title" content="Perdican - Project" />
+    <meta property="og:description" content="Perdican is a tiny STM32 devboard with an IMU already on it. Here is how I made it, and what I would change for the V2 !" />
+    <meta property="og:image" content="https://gabin.gay/images/preview.png" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="../../favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+    <link rel="preload" href="../../fonts/GaybinsFont-Regular.ttf" as="font" type="font/ttf" crossorigin />
     <script>
       // Flowers turned off on another page: hide them before they show.
       try { if (localStorage.getItem("flowers") === "off") document.documentElement.classList.add("images-hidden"); } catch {}
     </script>
-    <link rel="stylesheet" href="../../css/main.css?v=13" />
+    <link rel="stylesheet" href="../../css/main.css?v=1" />
+    <script src="../../js/script.js?v=1" defer></script>
   </head>
-  <body class="project-page">
-      <div id="header">
-        <nav class="navbar">
-          <ul>
-            <li><a href="../../">Gabin</a></li>
-            <li><a href="../../projects/" class="active">Projects</a></li>
-            <li><a href="../../photos/">Photos</a></li>
-            <li><a href="../../role/">Experience</a></li>
-            <li><a href="../../blog/">Blog</a></li>
-          </ul>
-        </nav>
-        <nav class="toggle-no-flower">
-            <button id="ImgToggle" class="toggle-flower">
-                <img src="../../images/illustrations/no-flower.webp" alt="no flower btn">
-            </button>
-        </nav>
-        <div class="btns">
-          <a href="https://github.com/gabouin" class="github-link" target="_blank" rel="noopener noreferrer">Github </a>
-          <a href="https://instagram.com/gabin.tvr_" class="instagram-link" target="_blank" rel="noopener noreferrer">Instagram </a>
-        </div>
+  <body class="project-page project-perdican">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <nav class="menu" aria-label="Pages">
+        <ul>
+          <li><a href="../../">Gabin</a></li>
+          <li><a href="../../projects/" class="active" aria-current="page">Projects</a></li>
+          <li><a href="../../photos/">Photos</a></li>
+          <li><a href="../../role/">Experience</a></li>
+          <li><a href="../../blog/">Blog</a></li>
+        </ul>
+      </nav>
+      <button id="ImgToggle" class="toggle-flower" type="button" aria-label="Hide flowers">
+        <img src="../../images/illustrations/no-flower.webp" alt="" width="48" height="45" />
+      </button>
+      <div class="socials">
+        <a href="https://github.com/gabouin" target="_blank" rel="noopener noreferrer">Github</a>
+        <a href="https://instagram.com/gabin.tvr_" target="_blank" rel="noopener noreferrer">Instagram</a>
       </div>
+    </header>
 
-    <main class="project-text">
-      <a class="project-back" href="../../projects/">Back to projects</a>
-      <h1>PERDICAN</h1>
+    <div class="flowers" aria-hidden="true">
+      <img src="../../images/illustrations/flower-blue.webp" alt="" class="flower" style="--x: 92%; --y: 26%" />
+      <img src="../../images/illustrations/flower-daisy.webp" alt="" class="flower" style="--x: 90%; --y: 62%; --size: 74px" />
+    </div>
+
+    <main id="main">
+      <header class="project-hero">
+        <div class="project-hero-text">
+          <a class="project-back" href="../../projects/">Back to projects</a>
+          <h1>PERDICAN</h1>
       <p>Perdican is a STM32 devboard I designed, with an IMU (inertial movement unit) already soldered on it. It's very berry tiny (3.7 by 3.9 cm), it has 14 GPIO pins, a USB-C port and a cool silkscreen i may say (i love polishing my silkscreens).</p>
       <p class="project-text-links">
         <a href="https://www.youtube.com/watch?v=C2K3zAZ9T1s" class="photos-link" target="_blank" rel="noopener noreferrer">Watch the demo</a>
         <a href="https://github.com/gabouin/perdican" class="projects-link" target="_blank" rel="noopener noreferrer">Github repo</a>
       </p>
+        </div>
+        <video id="perdican-video" class="project-video" src="../../images/projects/perdican.mp4" poster="../../images/projects/perdican.webp" width="1600" height="900" muted loop playsinline aria-label="3D render of the Perdican board spinning"></video>
+      </header>
 
-      <video id="perdican-video" class="project-video" src="../../images/projects/perdican.mp4" poster="../../images/projects/perdican.webp" width="1600" height="900" muted loop playsinline aria-label="3D render of the Perdican board spinning"></video>
-
+      <div class="reading">
+        <nav id="contents" class="contents" aria-label="On this page"></nav>
+        <div class="project-text">
       <h2>What is it for?</h2>
       <p>A devboard is basically just a MCU (microcontroller unit) with everything it needs to run around it, so you can plug it into your computer and start making hardware projects with it without designing a whole PCB first. Most of the time, i use it to draft small electronics projects on a breadbord, instead of using an arduino for it. The MCU I used is a STM32G431: it runs at 170 MHz (an Arduino Uno runs at 16 just so you know how Perdican is fast (and better than an arduino lol)).</p>
       <p>The IMU is the chip that feels the movement of the board. It has an accelerometer, a gyroscope and a temperature module. For example, if you're making a drone, a balancing robot etc, you don't need to buy a separate module and wire it, you can just use Perdican as the microcontroller of your project, as it already has this module integrated.</p>
@@ -112,19 +124,35 @@ pins            list the pins</pre>
 
       <h2>Make your own</h2>
       <p>Everything is on <a href="https://github.com/gabouin/perdican" class="projects-link" target="_blank" rel="noopener noreferrer">the repo</a> under the MIT license: the KiCad files, the gerbers, the list of parts and the firmware. Order it, change it, put your own drawing on the back. And if you do make one, send me a picture!</p>
+        </div>
+      </div>
+
+      <nav class="project-next" aria-label="Other projects">
+        <a href="../../projects/">Back to projects</a>
+        <a href="../pixl/">Pixl YSWS <svg class="arrow" viewBox="0 0 64 40" aria-hidden="true"><path d="M4 21.500c17-2.300 34 1.200 54-.9M42.500 5.800c4 6 9.300 10.300 16 14.300-6.700 3.600-12.400 8.300-16.800 14.600"/></svg></a>
+      </nav>
     </main>
 
-    <img src="../../images/illustrations/blue-flower.webp" alt="blue pastel flower" class="flower blue-flower" />
-    <img src="../../images/illustrations/multicolor flower 2.webp" alt="multicolor pastel flower" class="flower multicolor-flower2" />
-
-    <script>
-      const video = document.getElementById("perdican-video");
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) video.controls = true;
-      else video.play().catch(() => { video.controls = true; });
-    </script>
-    <script src="../../js/script.js?v=3"></script>
-    <footer class="pagering-footer">
-      <span id="commit-info" class="commit-info">Loading last commit...</span>
+    <footer class="site-footer">
+      <p class="footer-contact"><a href="../../contact/">Need to contact me for any reason? Go ahead, I'm always free to answer!</a></p>
+      <p class="footer-links">
+        <a href="https://github.com/gabouin" class="projects-link" target="_blank" rel="noopener noreferrer">Github</a>
+        <a href="https://instagram.com/gabin.tvr_" class="photos-link" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </p>
+      <p id="commit-info" class="commit-info"></p>
+      <div class="garden" aria-hidden="true">
+        <span class="plant" style="--x: 4%; --h: 120px; --size: 84px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c-9 40 10 70 2 112s-8 60-3 88"/></svg><img src="../../images/illustrations/flower-daisy.webp" alt="" loading="lazy" draggable="false" /></span>
+        <span class="plant plant-extra" style="--x: 12%; --h: 190px; --size: 96px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c10 46-8 74-1 116s7 56 1 84"/></svg><img src="../../images/illustrations/flower-blue.webp" alt="" loading="lazy" draggable="false" /></span>
+        <span class="plant" style="--x: 21%; --h: 100px; --size: 80px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c-4 30-12 62 0 100s4 70 0 100"/></svg><img src="../../images/illustrations/flower-petals.webp" alt="" loading="lazy" draggable="false" /></span>
+        <span class="plant plant-extra" style="--x: 30%; --h: 230px; --size: 104px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c-9 40 10 70 2 112s-8 60-3 88"/></svg><img src="../../images/illustrations/flower-pink.webp" alt="" loading="lazy" draggable="false" /></span>
+        <span class="plant" style="--x: 39%; --h: 140px; --size: 92px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c10 46-8 74-1 116s7 56 1 84"/></svg><img src="../../images/illustrations/flower-yellow.webp" alt="" loading="lazy" draggable="false" /></span>
+        <span class="plant plant-extra" style="--x: 49%; --h: 200px; --size: 88px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c-4 30-12 62 0 100s4 70 0 100"/></svg><img src="../../images/illustrations/flower-daisy.webp" alt="" loading="lazy" draggable="false" /></span>
+        <span class="plant" style="--x: 58%; --h: 110px; --size: 80px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c-9 40 10 70 2 112s-8 60-3 88"/></svg><img src="../../images/illustrations/flower-blue.webp" alt="" loading="lazy" draggable="false" /></span>
+        <span class="plant plant-extra" style="--x: 67%; --h: 180px; --size: 92px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c10 46-8 74-1 116s7 56 1 84"/></svg><img src="../../images/illustrations/flower-petals.webp" alt="" loading="lazy" draggable="false" /></span>
+        <span class="plant" style="--x: 76%; --h: 130px; --size: 86px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c-4 30-12 62 0 100s4 70 0 100"/></svg><img src="../../images/illustrations/flower-pink.webp" alt="" loading="lazy" draggable="false" /></span>
+        <span class="plant plant-extra" style="--x: 85%; --h: 220px; --size: 100px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c-9 40 10 70 2 112s-8 60-3 88"/></svg><img src="../../images/illustrations/flower-yellow.webp" alt="" loading="lazy" draggable="false" /></span>
+        <span class="plant" style="--x: 94%; --h: 120px; --size: 78px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c10 46-8 74-1 116s7 56 1 84"/></svg><img src="../../images/illustrations/flower-daisy.webp" alt="" loading="lazy" draggable="false" /></span>
+      </div>
     </footer>
   </body>
 </html>

@@ -1,81 +1,99 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gabin - Home</title>
+    <meta name="description" content="Hi! Click here, it's my website!! It's just chill and cool." />
+    <meta name="keywords" content="Gabin, Tavernier, Reunion, Aerospace, Hardware, Hack Club" />
+    <meta property="og:title" content="Gabin - Home" />
+    <meta property="og:description" content="Hi! Click here, it's my website!! It's just chill and cool." />
+    <meta property="og:image" content="https://gabin.gay/images/preview.png" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="preload" href="fonts/GaybinsFont-Regular.ttf" as="font" type="font/ttf" crossorigin />
     <script>
       // Flowers turned off on another page: hide them before they show.
       try { if (localStorage.getItem("flowers") === "off") document.documentElement.classList.add("images-hidden"); } catch {}
     </script>
-    <link rel="stylesheet" href="css/main.css?v=13" />
-    <script src="js/script.js?v=3" defer></script>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="keywords"
-      content="Gabin, Tavernier, Reunion, Aerospace, Hardware, Hack Club"
-    />
-    <meta
-      name="description"
-      content="Hi! Click here, it's my website!! It's just chill and cool."
-    />
-    <title>Gabin - Home</title>
+    <link rel="stylesheet" href="css/main.css?v=1" />
+    <script src="js/script.js?v=1" defer></script>
+    <script src="js/projects-data.js?v=1" defer></script>
+    <script src="js/photos-data.js?v=1" defer></script>
+    <script src="js/home.js?v=1" defer></script>
   </head>
   <body class="home-page">
-    <div id="header">
-      <nav class="navbar">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <nav class="menu" aria-label="Pages">
         <ul>
-          <li><a href="./" class="active">Gabin</a></li>
+          <li><a href="./" class="active" aria-current="page">Gabin</a></li>
           <li><a href="projects/">Projects</a></li>
           <li><a href="photos/">Photos</a></li>
           <li><a href="role/">Experience</a></li>
           <li><a href="blog/">Blog</a></li>
         </ul>
       </nav>
-      <nav class="toggle-no-flower">
-        <button id="ImgToggle" class="toggle-flower">
-          <img src="images/illustrations/no-flower.png" alt="no flower btn">
-        </button>
-      </nav>
-      <div class="btns">
-        <a href="https://github.com/gabouin" class="github-link" target="_blank" rel="noopener noreferrer">Github </a>
-        <a href="https://instagram.com/gabin.tvr_" class="instagram-link" target="_blank" rel="noopener noreferrer">Instagram </a>
+      <button id="ImgToggle" class="toggle-flower" type="button" aria-label="Hide flowers">
+        <img src="images/illustrations/no-flower.webp" alt="" width="48" height="45" />
+      </button>
+      <div class="socials">
+        <a href="https://github.com/gabouin" target="_blank" rel="noopener noreferrer">Github</a>
+        <a href="https://instagram.com/gabin.tvr_" target="_blank" rel="noopener noreferrer">Instagram</a>
       </div>
+    </header>
+
+    <div class="flowers" aria-hidden="true">
+      <img src="images/illustrations/flower-blue.webp" alt="" class="flower" style="--x: 47%; --y: 4%" />
+      <img src="images/illustrations/flower-petals.webp" alt="" class="flower" style="--x: 55%; --y: 13%; --size: 70px" />
+      <img src="images/illustrations/flower-yellow.webp" alt="" class="flower" style="--x: 1.5%; --y: 24%" />
+      <img src="images/illustrations/flower-pink.webp" alt="" class="flower" style="--x: 92%; --y: 38%" />
+      <img src="images/illustrations/flower-daisy.webp" alt="" class="flower" style="--x: 3%; --y: 55%; --size: 74px" />
+      <img src="images/illustrations/flower-petals.webp" alt="" class="flower" style="--x: 90%; --y: 70%; --size: 72px" />
     </div>
 
-    <img src="images/illustrations/blue-flower.png" alt="blue pastel flower" class="flower blue-flower" />
-    <img src="images/illustrations/pink-flower.png" alt="pink pastel flower" class="flower pink-flower" />
-    <img src="images/illustrations/yellow-flower.png" alt="yellow pastel flower" class="flower yellow-flower" />
-    <img src="images/illustrations/multicolor flower 2.png" alt="multicolor pastel flower" class="flower multicolor-flower2" />
-    <img src="images/illustrations/multicolor flower.png" alt="multicolor pastel flower" class="flower multicolor-flower" />
+    <main id="main">
+      <section class="hero">
+        <div class="hero-text">
+          <h1>Hey there, <br />I'm Gabin!</h1>
+          <p>Welcome in this <i>small, original, yet polyvalent personnal website</i>&nbsp;! I&nbsp;design <a href="projects/" class="projects-link">hardware&nbsp;projects</a> and learn my way through software!</p>
+        </div>
+        <div class="desk">
+          <a class="thing thing-perdican" href="projects/perdican/"><img src="images/projects/perdican-nobg.webp" alt="Perdican" draggable="false" /><span class="thing-name" aria-hidden="true">Perdican</span></a>
+          <a class="thing thing-print" href="photos/"><img src="images/photos/casa-vicens-medium.webp" alt="My Pictures" draggable="false" /><span class="thing-name" aria-hidden="true">My Pictures</span></a>
+          <a class="thing thing-hackpad" href="projects/#hackpad"><img src="images/projects/hackpad-cut.webp" alt="HackPad" draggable="false" /><span class="thing-name" aria-hidden="true">HackPad</span></a>
+          <a class="thing thing-pixo" href="projects/#pixorpheus"><img src="images/projects/pixo-cut.webp" alt="Pixorpheus" draggable="false" /><span class="thing-name" aria-hidden="true">Pixorpheus</span></a>
+          <a class="thing thing-hub" href="projects/#apx-usb-hub"><img src="images/projects/usb-hub-cut.webp" alt="APX usb hub" draggable="false" /><span class="thing-name" aria-hidden="true">APX usb hub</span></a>
+          <a class="thing thing-fan" href="projects/#fan-plane-reactor"><img src="images/projects/fan-plane1-cut.webp" alt="Fan plane reactor" draggable="false" /><span class="thing-name" aria-hidden="true">Fan plane reactor</span></a>
+          <a class="thing thing-devboard" href="projects/#apx-devboard"><img src="images/projects/devboard-cut.webp" alt="APX devboard" draggable="false" /><span class="thing-name" aria-hidden="true">APX devboard</span></a>
+        </div>
+      </section>
 
-    <p class="about">
-      Hey there, I'm <span class="text-neutral-900">Gabin</span>! Welcome
-      in this <i>small, original, yet polyvalent personnal website</i>&nbsp;! I&nbsp;design
-      <a href="projects/" class="projects-link">hardware&nbsp;projects</a> and learn my way through software!
-    </p>
-    <p class="about">
-      I&nbsp;am <a href="role/" class="hc-link">active in Hack Club</a> (JOIN!!!) and work to become a HC gappie next year.
-    </p>
-    <p class="about">
-      I&nbsp;do some <a href="photos/" class="photos-link">analog/digital photography</a> as well and
-      enjoy watching nebulae with my VIRTUOSO-GTI, under the Southern Hemisphere
-      sky, on Reunion Island&nbsp;!
-    </p>
+      <section class="field home-projects">
+        <h2 class="big-title"><a href="projects/">My Projects <svg class="arrow" viewBox="0 0 64 40" aria-hidden="true"><path d="M4 21.500c17-2.300 34 1.200 54-.9M42.500 5.800c4 6 9.300 10.300 16 14.300-6.700 3.600-12.400 8.300-16.800 14.600"/></svg></a></h2>
+        <div id="home-projects" class="home-projects-grid"></div>
+      </section>
 
-    <div class="grid-container">
-      <a href="role/" class="box box-1" style="grid-area: box-1">
-        <span class="box-label">My Experience</span>
-        <span class="flags-clip">
-          <span class="flag-wrap fw-top"><img src="images/hackclub/flag-orpheus-top.svg" alt="" /></span>
-          <span class="flag-wrap fw-left"><img src="images/hackclub/flag-orpheus-left.svg" alt="" /></span>
-          <span class="flag-wrap fw-right"><img class="flip" src="images/hackclub/flag-orpheus-left.svg" alt="" /></span>
-          <span class="flag-wrap fw-bottom"><img class="flip" src="images/hackclub/flag-orpheus-top.svg" alt="" /></span>
-        </span>
-      </a>
-      <a href="blog/" class="box box-2" style="grid-area: box-2">
-        <span class="box-label">My articles</span>
-        <span class="paper paper-left" aria-hidden="true">
+      <section class="field home-photos">
+        <div class="home-photos-text">
+          <h2 class="big-title"><a href="photos/">My Pictures <svg class="arrow" viewBox="0 0 64 40" aria-hidden="true"><path d="M4 21.500c17-2.300 34 1.200 54-.9M42.500 5.800c4 6 9.300 10.300 16 14.300-6.700 3.600-12.400 8.300-16.800 14.600"/></svg></a></h2>
+          <p>I&nbsp;do some <a href="photos/" class="photos-link">analog/digital photography</a> as well and enjoy watching nebulae with my VIRTUOSO-GTI, under the Southern Hemisphere sky, on Reunion Island&nbsp;!</p>
+        </div>
+        <div class="drying-line" tabindex="0" role="region" aria-label="My Pictures"><ul id="home-photos" class="drying-photos"></ul></div>
+      </section>
+
+      <section class="field home-role">
+        <div class="home-role-text">
+          <h2 class="big-title"><a href="role/">My Experience <svg class="arrow" viewBox="0 0 64 40" aria-hidden="true"><path d="M4 21.500c17-2.300 34 1.200 54-.9M42.500 5.800c4 6 9.300 10.300 16 14.300-6.700 3.600-12.400 8.300-16.800 14.600"/></svg></a></h2>
+          <p>I&nbsp;am <a href="role/" class="hc-link">active in Hack Club</a> (JOIN!!!) and work to become a HC gappie next year.</p>
+          <img class="big-flag" src="images/hackclub/flag-orpheus-left.svg" alt="A hand waving the Hack Club flag" width="280" height="158" />
+        </div>
+        <a href="blog/" class="newspaper">
+          <span class="newspaper-label">My articles</span>
+          <span class="paper paper-left" aria-hidden="true">
           <span class="news">
             <span class="news-name">ZESTY NEWS</span>
             <span class="news-title">Your Hack Club program's channel need to be more active.</span>
@@ -97,20 +115,30 @@
             <span class="news-soon">Writting in progress :3</span>
           </span>
         </span>
-      </a>
-      <a href="photos/" class="box box-3" style="grid-area: box-3">
-        <span class="box-label">My Pictures</span>
-        <div class="box-image"></div>
-      </a>
-      <a href="projects/" class="box box-4" style="grid-area: box-4">
-        <span class="box-label">My Projects</span>
-        <div class="box-image"></div>
-      </a>
-    </div>
-    <footer class="pagering-footer">
-      <span id="commit-info" class="commit-info">Loading last commit...</span>
+        </a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer-contact"><a href="contact/">Need to contact me for any reason? Go ahead, I'm always free to answer!</a></p>
+      <p class="footer-links">
+        <a href="https://github.com/gabouin" class="projects-link" target="_blank" rel="noopener noreferrer">Github</a>
+        <a href="https://instagram.com/gabin.tvr_" class="photos-link" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </p>
+      <p id="commit-info" class="commit-info"></p>
+      <div class="garden" aria-hidden="true">
+        <span class="plant" style="--x: 4%; --h: 120px; --size: 84px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c-9 40 10 70 2 112s-8 60-3 88"/></svg><img src="images/illustrations/flower-daisy.webp" alt="" loading="lazy" draggable="false" /></span>
+        <span class="plant plant-extra" style="--x: 12%; --h: 190px; --size: 96px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c10 46-8 74-1 116s7 56 1 84"/></svg><img src="images/illustrations/flower-blue.webp" alt="" loading="lazy" draggable="false" /></span>
+        <span class="plant" style="--x: 21%; --h: 100px; --size: 80px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c-4 30-12 62 0 100s4 70 0 100"/></svg><img src="images/illustrations/flower-petals.webp" alt="" loading="lazy" draggable="false" /></span>
+        <span class="plant plant-extra" style="--x: 30%; --h: 230px; --size: 104px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c-9 40 10 70 2 112s-8 60-3 88"/></svg><img src="images/illustrations/flower-pink.webp" alt="" loading="lazy" draggable="false" /></span>
+        <span class="plant" style="--x: 39%; --h: 140px; --size: 92px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c10 46-8 74-1 116s7 56 1 84"/></svg><img src="images/illustrations/flower-yellow.webp" alt="" loading="lazy" draggable="false" /></span>
+        <span class="plant plant-extra" style="--x: 49%; --h: 200px; --size: 88px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c-4 30-12 62 0 100s4 70 0 100"/></svg><img src="images/illustrations/flower-daisy.webp" alt="" loading="lazy" draggable="false" /></span>
+        <span class="plant" style="--x: 58%; --h: 110px; --size: 80px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c-9 40 10 70 2 112s-8 60-3 88"/></svg><img src="images/illustrations/flower-blue.webp" alt="" loading="lazy" draggable="false" /></span>
+        <span class="plant plant-extra" style="--x: 67%; --h: 180px; --size: 92px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c10 46-8 74-1 116s7 56 1 84"/></svg><img src="images/illustrations/flower-petals.webp" alt="" loading="lazy" draggable="false" /></span>
+        <span class="plant" style="--x: 76%; --h: 130px; --size: 86px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c-4 30-12 62 0 100s4 70 0 100"/></svg><img src="images/illustrations/flower-pink.webp" alt="" loading="lazy" draggable="false" /></span>
+        <span class="plant plant-extra" style="--x: 85%; --h: 220px; --size: 100px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c-9 40 10 70 2 112s-8 60-3 88"/></svg><img src="images/illustrations/flower-yellow.webp" alt="" loading="lazy" draggable="false" /></span>
+        <span class="plant" style="--x: 94%; --h: 120px; --size: 78px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c10 46-8 74-1 116s7 56 1 84"/></svg><img src="images/illustrations/flower-daisy.webp" alt="" loading="lazy" draggable="false" /></span>
+      </div>
     </footer>
   </body>
 </html>
-
-

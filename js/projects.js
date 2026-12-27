@@ -1,191 +1,129 @@
-let current=0;
+// Projects page. The texts, images and links are in projects-data.js.
 
-const card = document.getElementById("project-card");
-const img = document.getElementById("project-image");
-const video = document.getElementById("project-video");
-const title = document.getElementById("project-title");
-const desc = document.getElementById("project-description");
-const demo = document.getElementById("demo-link");
-const repo = document.getElementById("repo-link");
-const page = document.getElementById("page-link");
-const hackatime = document.getElementById("hackatime");
-const dots = document.getElementById("dots");
-const grid = document.getElementById("project-grid");
-const prevBtn = document.getElementById("prev");
-const nextBtn = document.getElementById("next");
 const HACKATIME_USER = "U0A2SJ7B739";
-
-projects.forEach((p, i) => {
-    const dot = document.createElement('button');
-    dot.className = 'dot'
-    dot.setAttribute('aria-label', p.title);
-    dot.addEventListener('click', () => showProject(i));
-    dots.appendChild(dot);
-});
-
-function setLink(el, url) {
-    if (url) {
-        el.href = url;
-        el.style.display = '';
-    } else {
-        el.style.display = 'none';
-    }
-}
-
 const lessMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-// The image shows right away, the video takes its place once it is ready to play.
-function renderVideo(p) {
-    const wanted = p.video && !lessMotion.matches;
-    img.style.display = '';
-    video.style.display = 'none';
-    if (!wanted) {
-        video.pause();
-        return;
-    }
-    if (video.getAttribute("src") !== p.video) video.src = p.video;
-    video.setAttribute("aria-label", p.title);
-    video.play().catch(() => {}); // refused by the browser: the image stays
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text) node.textContent = text;
+  return node;
 }
 
-video.addEventListener("playing", () => {
-    if (projects[current].video !== video.getAttribute("src")) return;
-    video.style.display = '';
-    img.style.display = 'none';
-});
-
-function renderProject(p) {
-    img.src = p.image;
-    img.alt = p.title;
-    renderVideo(p);
-    title.textContent = p.title;
-    desc.textContent = p.description;
-    setLink(demo, p.demo);
-    setLink(repo, p.repo);
-    setLink(page, p.page);
-    if (p.hackatime) {
-        hackatime.style.display = '';
-        hackatime.textContent = "Loading...";
-        loadHackatime(p.hackatime)
-            .then(t => hackatime.textContent = `Designed in ${t}`)
-            .catch(() => hackatime.style.display = 'none');
-    } else {
-        hackatime.style.display = 'none';
-    }
-    dots.querySelectorAll('.dot').forEach((d, i) => {
-        d.classList.toggle('active', i === current);
-    });
+function button(className, text, url) {
+  const link = el("a", `button ${className}`, text);
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener";
+  return link;
 }
 
-function updateNavState() {
-    prevBtn.disabled = false;
-    nextBtn.disabled = false;
-}
 
-const imageCache = new Map();
-
-function preloadImage(src) {
-    if (!imageCache.has(src)) {
-        imageCache.set(src, new Promise(resolve => {
-            const im = new Image();
-            im.onload = im.onerror = () => resolve();
-            im.src = src;
-        }));
-    }
-    return imageCache.get(src);
-}
-
-let showToken = 0;
-
-function showProject(index) {
-    const animating = typeof isCardAnimating !== 'undefined' && isCardAnimating;
-    if (animating) return;
-
-    const previousIndex = current;
-    const targetIndex = (index + projects.length) % projects.length;
-    const direction = targetIndex - previousIndex;
-    const p = projects[targetIndex];
-    const token = ++showToken;
-
-    prevBtn.disabled = true;
-    nextBtn.disabled = true;
-
-    preloadImage(p.image).then(() => {
-        if (token !== showToken) return;
-        current = targetIndex;
-        swapCard(() => {
-            renderProject(p);
-            updateNavState();
-            preloadNeighbours();
-        }, direction);
-    });
-}
-
-prevBtn.addEventListener('click', () => showProject(current - 1));
-nextBtn.addEventListener('click', () => showProject(current + 1));
-
-document.addEventListener('keydown', e => {
-    if (e.key === 'ArrowLeft') showProject(current -1);
-    if (e.key === 'ArrowRight') showProject(current +1);
-});
-
-updateNavState();
-
-
+/* ---- time spent, from Hackatime ---- */
 
 async function fetchSeconds(name) {
-    const url = `https://hackatime.hackclub.com/api/v1/users/${HACKATIME_USER}/stats`
-        + `?features=projects&filter_by_project=${encodeURIComponent(name)}`;
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(res.status);
-    const json = await res.json();
-    return json.data.total_seconds;
+  const url = `https://hackatime.hackclub.com/api/v1/users/${HACKATIME_USER}/stats`
+    + `?features=projects&filter_by_project=${encodeURIComponent(name)}`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(res.status);
+  const json = await res.json();
+  return json.data.total_seconds;
 }
 
-async function loadHackatime(names) {
-    const results = await Promise.all(names.map(fetchSeconds));
-    const s = results.reduce((a, b) => a + b, 0);
-    const h = Math.floor(s / 3600);
-    const m = Math.floor((s % 3600) / 60);
-    return `${h}h ${m}m`;
+function timeSpent(names) {
+  const line = el("p", "time-spent", "Loading...");
+  Promise.all(names.map(fetchSeconds))
+    .then(all => {
+      const s = all.reduce((a, b) => a + b, 0);
+      line.textContent = `Designed in ${Math.floor(s / 3600)}h ${Math.floor((s % 3600) / 60)}m`;
+    })
+    .catch(() => line.remove());
+  return line;
 }
 
-renderProject(projects[current]);
 
-// Only the previous and the next project, the others load when we get closer.
-function preloadNeighbours() {
-    for (const step of [1, -1]) {
-        preloadImage(projects[(current + step + projects.length) % projects.length].image);
-    }
+/* ---- big projects ---- */
+
+const playing = new IntersectionObserver(entries => {
+  for (const { target: video, isIntersecting } of entries) {
+    if (!isIntersecting) { video.pause(); continue; }
+    if (!video.src) video.src = video.dataset.src;
+    video.play().catch(() => {}); // refused by the browser: the image stays
+  }
+}, { rootMargin: "100px" });
+
+function makePicture(p) {
+  const picture = el("div", "big-picture");
+  const image = el("img");
+  image.src = p.image;
+  image.alt = p.title;
+  picture.appendChild(image);
+  if (p.video && !lessMotion.matches) {
+    const video = el("video");
+    Object.assign(video, { muted: true, loop: true, playsInline: true, preload: "none" });
+    video.dataset.src = p.video;
+    video.setAttribute("aria-hidden", "true");
+    video.addEventListener("playing", () => video.classList.add("ready"));
+    picture.appendChild(video);
+    playing.observe(video);
+  }
+  return picture;
 }
-window.addEventListener('load', preloadNeighbours);
 
+projects.forEach(p => {
+  const card = el("article", `big-project look-${p.look || "plain"}`);
+  card.id = p.id;
+
+  const info = el("div", "big-info");
+  info.append(el("h2", "", p.title), el("p", "", p.description));
+  if (p.hackatime) info.appendChild(timeSpent(p.hackatime));
+
+  const links = el("div", "buttons");
+  if (p.page) {
+    // This link covers the whole box, the two others stay above it.
+    const page = el("a", "page-link", "Project page");
+    page.href = p.page;
+    page.setAttribute("aria-label", `${p.title}: project page`);
+    links.appendChild(page);
+    card.classList.add("has-page");
+  }
+  if (p.demo) links.appendChild(button("yellow", "Test it out!", p.demo));
+  if (p.repo) links.appendChild(button("blue", "Github repo", p.repo));
+  info.appendChild(links);
+
+  card.append(makePicture(p), info);
+  document.getElementById("big-projects").appendChild(card);
+});
+
+
+/* ---- small projects, on their shelves ---- */
 
 smallProjects.forEach(p => {
-    const card = document.createElement("div");
-    card.className = "small-card";
+  const item = el("li", "shelf-item");
+  item.id = p.id;
 
-    card.innerHTML = `
-        <div class="small-thumb"><img src="${p.image}" alt="${p.title}" loading="lazy"></div>
-        <h3>${p.title}</h3>
-        <p>${p.description}</p>
-        <p class="small-hackatime" style="display: none"></p>
-        <div class="small-links"></div>
-    `;
+  const object = el("div", "shelf-object");
+  const image = el("img");
+  image.src = p.image;
+  image.alt = p.title;
+  image.loading = "lazy";
+  object.appendChild(image);
 
-    if (p.hackatime) {
-        const time = card.querySelector(".small-hackatime");
-        time.style.display = '';
-        time.textContent = "Loading...";
-        loadHackatime(p.hackatime)
-            .then(t => time.textContent = `Designed in  ${t}`)
-            .catch(() => time.style.display = 'none');
-    }
+  const text = el("div", "shelf-text");
+  text.append(el("h3", "", p.title), el("p", "", p.description));
+  if (p.hackatime) text.appendChild(timeSpent(p.hackatime));
+  const links = el("div", "buttons");
+  if (p.demo) links.appendChild(button("yellow", "Demo", p.demo));
+  if (p.repo) links.appendChild(button("blue", "Repo", p.repo));
+  text.appendChild(links);
 
-    const links = card.querySelector(".small-links");
-    if (p.demo) links.insertAdjacentHTML("beforeend",
-        `<a class="small-demo" href="${p.demo}" target="_blank" rel="noopener">Demo</a>`);
-     if (p.repo) links.insertAdjacentHTML("beforeend",
-        `<a class="small-repo" href="${p.repo}" target="_blank" rel="noopener">Repo</a>`);
-    grid.appendChild(card);
-    });
+  item.append(object, text);
+  document.getElementById("project-grid").appendChild(item);
+});
+
+// The projects are added here, so the browser could not go to #hackpad by itself.
+const wanted = location.hash && document.getElementById(location.hash.slice(1));
+if (wanted) {
+  wanted.classList.add("wanted");
+  window.addEventListener("load", () => wanted.scrollIntoView({ block: "center" }));
+}

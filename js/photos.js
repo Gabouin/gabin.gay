@@ -150,8 +150,8 @@ photoFolders.forEach(folder => {
 
 function rowHeight() {
     if (window.innerWidth <= 600) return 170;
-    if (window.innerWidth <= 1024) return 240;
-    return 320;
+    if (window.innerWidth <= 1024) return 260;
+    return 400;
 }
 
 // Fill each row with the number of photos that brings it closest to the wanted

@@ -1,67 +1,90 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gabin - Experience</title>
+    <meta name="description" content="Haya ! Click here, it's my website !! I swear I am not going to hack you, I just want to share my projects and my interests with you !" />
+    <meta name="keywords" content="Gabin, Tavernier, Reunion, Aerospace, Hardware, Hack Club" />
+    <meta property="og:title" content="Gabin - Experience" />
+    <meta property="og:description" content="Haya ! Click here, it's my website !! I swear I am not going to hack you, I just want to share my projects and my interests with you !" />
+    <meta property="og:image" content="https://gabin.gay/images/preview.png" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="../favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+    <link rel="preload" href="../fonts/GaybinsFont-Regular.ttf" as="font" type="font/ttf" crossorigin />
     <script>
       // Flowers turned off on another page: hide them before they show.
       try { if (localStorage.getItem("flowers") === "off") document.documentElement.classList.add("images-hidden"); } catch {}
     </script>
-    <link rel="stylesheet" href="../css/main.css?v=13" />
-    <script src="../js/script.js?v=3" defer></script>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="keywords"
-      content="Gabin, Tavernier, Reunion, Aerospace, Hardware, Hack Club"
-    />
-    <meta
-      name="description"
-      content="Haya ! Click here, it's my website !! I swear I am not going to hack you, I just want to share my projects and my interests with you !"
-    />
-    <title>Gabin - Experience</title>
+    <link rel="stylesheet" href="../css/main.css?v=1" />
+    <script src="../js/script.js?v=1" defer></script>
   </head>
-  <body class="photo-page">
-    <div id="header">
-      <nav class="navbar">
+  <body class="role-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <nav class="menu" aria-label="Pages">
         <ul>
           <li><a href="../">Gabin</a></li>
           <li><a href="../projects/">Projects</a></li>
           <li><a href="../photos/">Photos</a></li>
-          <li><a href="../role/" class="active">Experience</a></li>
+          <li><a href="../role/" class="active" aria-current="page">Experience</a></li>
           <li><a href="../blog/">Blog</a></li>
         </ul>
       </nav>
-      <nav class="toggle-no-flower">
-        <button id="ImgToggle" class="toggle-flower">
-          <img src="../images/illustrations/no-flower.png" alt="no flower btn">
-        </button>
-      </nav>
-      <div class="btns">
-        <a href="https://github.com/gabouin" class="github-link" target="_blank" rel="noopener noreferrer">Github </a>
-        <a href="https://instagram.com/gabin.tvr_" class="instagram-link" target="_blank" rel="noopener noreferrer">Instagram </a>
+      <button id="ImgToggle" class="toggle-flower" type="button" aria-label="Hide flowers">
+        <img src="../images/illustrations/no-flower.webp" alt="" width="48" height="45" />
+      </button>
+      <div class="socials">
+        <a href="https://github.com/gabouin" target="_blank" rel="noopener noreferrer">Github</a>
+        <a href="https://instagram.com/gabin.tvr_" target="_blank" rel="noopener noreferrer">Instagram</a>
       </div>
+    </header>
+
+    <div class="flowers" aria-hidden="true">
+      <img src="../images/illustrations/flower-blue.webp" alt="" class="flower" style="--x: 90%; --y: 30%" />
+      <img src="../images/illustrations/flower-pink.webp" alt="" class="flower" style="--x: 2%; --y: 52%" />
+      <img src="../images/illustrations/flower-daisy.webp" alt="" class="flower" style="--x: 93%; --y: 66%; --size: 74px" />
     </div>
 
-    <img src="../images/illustrations/blue-flower.png" alt="blue pastel flower" class="flower blue-flower" />
-    <img src="../images/illustrations/yellow-flower.png" alt="yellow pastel flower" class="flower yellow-flower" />
-    <img src="../images/illustrations/pink-flower.png" alt="pink pastel flower" class="flower pink-flower2" />
-    <img src="../images/illustrations/multicolor flower 2.png" alt="multicolor pastel flower" class="flower multicolor-flower3" />
+    <main id="main">
+      <div class="role-top">
+        <h1 class="page-title">MY WORK EXPERIENCE IN HACK CLUB</h1>
+        <img class="big-flag" src="../images/hackclub/flag-orpheus-top.svg" alt="A hand holding the Hack Club flag" width="280" height="158" />
+      </div>
+      <p class="page-intro"><a href="https://hackclub.com" target="_blank" class="projects-link">Hack Club</a> is a global nonprofit network of <i>100k high school coders and makers</i>. Teens get to participate in programs where they can build anything and get rewarded with awesome prizes for it! I've been in this community for more than a year and got to <i>help out a lot in some of those programs</i>. Here is a sum up of my experience!</p>
+      <ul class="notes">
+        <li>Lead operations and teams for <a href="https://pixl.hackclub.com" target="_blank" class="pixl-link">Pixl</a>. Check <a href="../projects/pixl/" class="projects-link">the project page</a> for more infos!</li>
+        <li>Project reviews for <a href="https://stardance.hackclub.com" target="_blank" class="pixl-link">Stardance</a>, <a href="https://jamegam.hackclub.com" target="_blank" class="pixl-link">Jame Gam</a>, <a href="https://macondo.hackclub.com" target="_blank" class="pixl-link">Macondo</a>, <a href="https://pixl.hackclub.com" target="_blank" class="pixl-link">Pixl</a> (more than <b>1000 total reviews</b> and still counting!)</li>
+        <li>Prize fulfilment for <a href="https://jamegam.hackclub.com" target="_blank" class="pixl-link">Jame Gam</a>, <a href="https://pixl.hackclub.com" target="_blank" class="pixl-link">Pixl</a></li>
+        <li>Support member and community team in <a href="https://macondo.hackclub.com" target="_blank" class="pixl-link">Macondo</a></li>
+        <li>Marketing (ambassador of Reunion Island) for <a href="https://stardance.hackclub.com" target="_blank" class="pixl-link">Stardance</a></li>
+        <li><a href="https://github.com/hackclub/dinosaurs" target="_blank" class="pixl-link">Dino repo</a> maintainer on Hack Club's github account.</li>
+      </ul>
+    </main>
 
-    <h1 class="photo-title">MY WORK EXPERIENCE IN HACK CLUB</h1>
-    <p class="role-description"><a href="https://hackclub.com" target="_blank" class="projects-link">Hack Club</a> is a global nonprofit network of <i>100k high school coders and makers</i>. Teens get to participate in programs where they can build anything and get rewarded with awesome prizes for it! I've been in this community for more than a year and got to <i>help out a lot in some of those programs</i>. Here is a sum up of my experience! </p>
-    <div class="role-list">
-      <li>Lead operations and teams for <a href="https://pixl.hackclub.com" target="_blank" class="pixl-link">Pixl</a>. Check the project page for more infos!</li>
-      <li>Project reviews for <a href="https://stardance.hackclub.com" target="_blank" class="pixl-link">Stardance</a>, <a href="https://jamegam.hackclub.com" target="_blank" class="pixl-link">Jame Gam</a>, <a href="https://macondo.hackclub.com" target="_blank" class="pixl-link">Macondo</a>, <a href="https://pixl.hackclub.com" target="_blank" class="pixl-link">Pixl</a> (more than <b>1000 total reviews</b> and still counting!)
-      <li>Prize fulfilment for <a href="https://jamegam.hackclub.com" target="_blank" class="pixl-link">Jame Gam</a>, <a href="https://pixl.hackclub.com" target="_blank" class="pixl-link">Pixl</a></li>
-      <li>Support member and community team in <a href="https://macondo.hackclub.com" target="_blank" class="pixl-link">Macondo</a></li>
-      <li>Marketing (ambassador of Reunion Island) for <a href="https://stardance.hackclub.com" target="_blank" class="pixl-link">Stardance</a> </li>
-      <li><a href="https://github.com/hackclub/dinosaurs" target="_blank" class="pixl-link">Dino repo</a> maintainer on Hack Club's github account.</li>
-    </div>
-
-    <footer class="pagering-footer">
-      <span id="commit-info" class="commit-info">Loading last commit...</span>
+    <footer class="site-footer">
+      <p class="footer-contact"><a href="../contact/">Need to contact me for any reason? Go ahead, I'm always free to answer!</a></p>
+      <p class="footer-links">
+        <a href="https://github.com/gabouin" class="projects-link" target="_blank" rel="noopener noreferrer">Github</a>
+        <a href="https://instagram.com/gabin.tvr_" class="photos-link" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </p>
+      <p id="commit-info" class="commit-info"></p>
+      <div class="garden" aria-hidden="true">
+        <span class="plant" style="--x: 4%; --h: 120px; --size: 84px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c-9 40 10 70 2 112s-8 60-3 88"/></svg><img src="../images/illustrations/flower-daisy.webp" alt="" loading="lazy" draggable="false" /></span>
+        <span class="plant plant-extra" style="--x: 12%; --h: 190px; --size: 96px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c10 46-8 74-1 116s7 56 1 84"/></svg><img src="../images/illustrations/flower-blue.webp" alt="" loading="lazy" draggable="false" /></span>
+        <span class="plant" style="--x: 21%; --h: 100px; --size: 80px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c-4 30-12 62 0 100s4 70 0 100"/></svg><img src="../images/illustrations/flower-petals.webp" alt="" loading="lazy" draggable="false" /></span>
+        <span class="plant plant-extra" style="--x: 30%; --h: 230px; --size: 104px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c-9 40 10 70 2 112s-8 60-3 88"/></svg><img src="../images/illustrations/flower-pink.webp" alt="" loading="lazy" draggable="false" /></span>
+        <span class="plant" style="--x: 39%; --h: 140px; --size: 92px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c10 46-8 74-1 116s7 56 1 84"/></svg><img src="../images/illustrations/flower-yellow.webp" alt="" loading="lazy" draggable="false" /></span>
+        <span class="plant plant-extra" style="--x: 49%; --h: 200px; --size: 88px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c-4 30-12 62 0 100s4 70 0 100"/></svg><img src="../images/illustrations/flower-daisy.webp" alt="" loading="lazy" draggable="false" /></span>
+        <span class="plant" style="--x: 58%; --h: 110px; --size: 80px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c-9 40 10 70 2 112s-8 60-3 88"/></svg><img src="../images/illustrations/flower-blue.webp" alt="" loading="lazy" draggable="false" /></span>
+        <span class="plant plant-extra" style="--x: 67%; --h: 180px; --size: 92px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c10 46-8 74-1 116s7 56 1 84"/></svg><img src="../images/illustrations/flower-petals.webp" alt="" loading="lazy" draggable="false" /></span>
+        <span class="plant" style="--x: 76%; --h: 130px; --size: 86px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c-4 30-12 62 0 100s4 70 0 100"/></svg><img src="../images/illustrations/flower-pink.webp" alt="" loading="lazy" draggable="false" /></span>
+        <span class="plant plant-extra" style="--x: 85%; --h: 220px; --size: 100px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c-9 40 10 70 2 112s-8 60-3 88"/></svg><img src="../images/illustrations/flower-yellow.webp" alt="" loading="lazy" draggable="false" /></span>
+        <span class="plant" style="--x: 94%; --h: 120px; --size: 78px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c10 46-8 74-1 116s7 56 1 84"/></svg><img src="../images/illustrations/flower-daisy.webp" alt="" loading="lazy" draggable="false" /></span>
+      </div>
     </footer>
   </body>
 </html>
-

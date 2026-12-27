@@ -1,67 +1,80 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <link rel="icon" href="../../favicon.ico" sizes="any" />
-    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="keywords"
-      content="Gabin, Tavernier, Pixl, YSWS, Hack Club, Godot, Pixorpheus, Game"
-    />
-    <meta
-      name="description"
-      content="Pixl was a Hack Club program inside a 2D multiplayer game, where teens built real projects and got real prizes for it !"
-    />
     <title>Pixl - Project</title>
+    <meta name="description" content="Pixl was a Hack Club program inside a 2D multiplayer game, where teens built real projects and got real prizes for it !" />
+    <meta name="keywords" content="Gabin, Tavernier, Pixl, YSWS, Hack Club, Godot, Pixorpheus, Game" />
+    <meta property="og:title" content="Pixl - Project" />
+    <meta property="og:description" content="Pixl was a Hack Club program inside a 2D multiplayer game, where teens built real projects and got real prizes for it !" />
+    <meta property="og:image" content="https://gabin.gay/images/preview.png" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="../../favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+    <link rel="preload" href="../../fonts/GaybinsFont-Regular.ttf" as="font" type="font/ttf" crossorigin />
     <script>
-
-try { if (localStorage.getItem("flowers") === "off") document.documentElement.classList.add("images-hidden"); } catch {}
+      // Flowers turned off on another page: hide them before they show.
+      try { if (localStorage.getItem("flowers") === "off") document.documentElement.classList.add("images-hidden"); } catch {}
     </script>
-    <link rel="stylesheet" href="../../css/main.css?v=13" />
+    <link rel="stylesheet" href="../../css/main.css?v=1" />
+    <script src="../../js/script.js?v=1" defer></script>
   </head>
-  <body class="project-page">
-      <div id="header">
-        <nav class="navbar">
-          <ul>
-            <li><a href="../../">Gabin</a></li>
-            <li><a href="../../projects/" class="active">Projects</a></li>
-            <li><a href="../../photos/">Photos</a></li>
-            <li><a href="../../role/">Experience</a></li>
-            <li><a href="../../blog/">Blog</a></li>
-          </ul>
-        </nav>
-        <nav class="toggle-no-flower">
-            <button id="ImgToggle" class="toggle-flower">
-                <img src="../../images/illustrations/no-flower.webp" alt="no flower btn">
-            </button>
-        </nav>
-        <div class="btns">
-          <a href="https://github.com/gabouin" class="github-link" target="_blank" rel="noopener noreferrer">Github </a>
-          <a href="https://instagram.com/gabin.tvr_" class="instagram-link" target="_blank" rel="noopener noreferrer">Instagram </a>
-        </div>
+  <body class="project-page project-pixl">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <nav class="menu" aria-label="Pages">
+        <ul>
+          <li><a href="../../">Gabin</a></li>
+          <li><a href="../../projects/" class="active" aria-current="page">Projects</a></li>
+          <li><a href="../../photos/">Photos</a></li>
+          <li><a href="../../role/">Experience</a></li>
+          <li><a href="../../blog/">Blog</a></li>
+        </ul>
+      </nav>
+      <button id="ImgToggle" class="toggle-flower" type="button" aria-label="Hide flowers">
+        <img src="../../images/illustrations/no-flower.webp" alt="" width="48" height="45" />
+      </button>
+      <div class="socials">
+        <a href="https://github.com/gabouin" target="_blank" rel="noopener noreferrer">Github</a>
+        <a href="https://instagram.com/gabin.tvr_" target="_blank" rel="noopener noreferrer">Instagram</a>
       </div>
+    </header>
 
-    <main class="project-text">
-      <a class="project-back" href="../../projects/">Back to projects</a>
-      <h1>PIXL</h1>
+    <div class="flowers" aria-hidden="true">
+      <img src="../../images/illustrations/flower-blue.webp" alt="" class="flower" style="--x: 92%; --y: 24%" />
+      <img src="../../images/illustrations/flower-pink.webp" alt="" class="flower" style="--x: 91%; --y: 55%" />
+      <img src="../../images/illustrations/flower-daisy.webp" alt="" class="flower" style="--x: 92%; --y: 82%; --size: 74px" />
+    </div>
+
+    <main id="main">
+      <header class="project-hero">
+        <div class="project-hero-text">
+          <a class="project-back" href="../../projects/">Back to projects</a>
+          <h1>PIXL</h1>
       <p>Pixl was a Hack Club YSWS program (You Ship, We Ship): teens build their own technical projects, and they receive crazy prizes for it! Except that this program was happening inside a 2D multiplayer game that you had to explore to create projects! I organized it, and the platform was built by me, <a href="https://github.com/ridit-jangra" class="photos-link" target="_blank" rel="noopener noreferrer">Ridit</a> and <a href="https://github.com/0xque" class="photos-link" target="_blank" rel="noopener noreferrer">Ricky</a>.</p>
       <p class="project-text-links">
         <a href="https://pixl.hackclub.com" class="photos-link" target="_blank" rel="noopener noreferrer">Pixl's website</a>
         <a href="https://github.com/hackclub/pixl" class="projects-link" target="_blank" rel="noopener noreferrer">Github repo</a>
       </p>
+        </div>
+        <img class="project-video" src="../../images/projects/pixl.webp" width="1280" height="1049" alt="The home page of Pixl, with the village of the game behind the logo" />
+      </header>
 
-      <img class="project-video" src="../../images/projects/pixl.webp" width="1280" height="1049" alt="The home page of Pixl, with the village of the game behind the logo" />
-
+      <div class="reading">
+        <nav id="contents" class="contents" aria-label="On this page"></nav>
+        <div class="project-text">
       <h2>3 months of Pixl</h2>
       <p>Pixl ran from August 18th to November 20th, 2026. Here are the final numbers: (I'm so proud of this!)</p>
-      <table class="project-specs">
-        <tr><th>Sign ups</th><td>3,693</td></tr>
-        <tr><th>Projects</th><td>361</td></tr>
-        <tr><th>Hours</th><td>5,415</td></tr>
-        <tr><th>Prizes sent</th><td>24,609 dollars</td></tr>
-        <tr><th>NPS Score</th><td>+49 of NPS: 8.5/10 on average, given by the players</td></tr>
-      </table>
+      <dl class="numbers">
+        <div><dt>Sign ups</dt><dd><b>3,693</b></dd></div>
+        <div><dt>Projects</dt><dd><b>361</b></dd></div>
+        <div><dt>Hours</dt><dd><b>5,415</b></dd></div>
+        <div><dt>Prizes sent</dt><dd><b>24,609</b> dollars</dd></div>
+        <div><dt>NPS Score</dt><dd><b>+49</b> of NPS: 8.5/10 on average, given by the players</dd></div>
+      </dl>
       <p>That's 15 hours per project on average!</p>
       <p>The score comes from our NPS survey, you can read <a href="https://dash.pixl.hackclub.com/api/nps/share/c57fffb46f11bf6d9e53ea8a4f6ee5a095e808e4ebdbc650d5494ed80c82c130" class="hc-link" target="_blank" rel="noopener noreferrer">the detailed report here</a>.</p>
 
@@ -94,13 +107,13 @@ try { if (localStorage.getItem("flowers") === "off") document.documentElement.cl
 
       <h2>Behind the scenes</h2>
       <p>Most of the work on Pixl happened in private Slack channels, so nobody really saw it. I tried to count how much time I spent on it. Only the code was really tracked, the rest is an estimate:</p>
-      <table class="project-specs">
-        <tr><th>Code</th><td>160 hours, tracked with Hackatime</td></tr>
-        <tr><th>Reviews</th><td>around 100 hours, for the 502 reviews (approximatively 12 minutes per review)</td></tr>
-        <tr><th>Orders</th><td>around 15 hours (5 minutes per order)</td></tr>
-        <tr><th>The rest</th><td>around 200 hours, so 1.5 hour per day for 4 months</td></tr>
-        <tr><th>Total</th><td>around 470 hours from late may to late december</td></tr>
-      </table>
+      <dl class="hours">
+        <div style="--part: 80%"><dt>Code</dt><dd>160 hours, tracked with Hackatime</dd></div>
+        <div style="--part: 50%"><dt>Reviews</dt><dd>around 100 hours, for the 502 reviews (approximatively 12 minutes per review)</dd></div>
+        <div style="--part: 7.5%"><dt>Orders</dt><dd>around 15 hours (5 minutes per order)</dd></div>
+        <div style="--part: 100%"><dt>The rest</dt><dd>around 200 hours, so 1.5 hour per day for 4 months</dd></div>
+        <div class="hours-total"><dt>Total</dt><dd>around 470 hours from late may to late december</dd></div>
+      </dl>
       <p>We started designing and planning everything in May, 3 months before the launch, without knowing at first if we would get a sponsor.</p>
       <p>Approving a project wasn't the end of the process. It was then sent to Hack Club, where another team checked it again, and we got a fine if something was wrong: a broken link, too many hours, a game copied from a tutorial etc. The approved hours are also what paid for the prizes, we receive 85$ for every 10h of project we send in Hack Club's database, so a bad review could cost us a lot. As an example of bts work, in October, I had to check 61 projects again by hand, one by one, to lower the approved hours to remove 1/3 of the logged time that was ai work (new Hack CLub policy). </p>
       <p>"The rest" is everything you need to do to keep the program alive: answering in the help channel and in my DMs, writing the announcements, managing the reviewers, hosting community events, calling the sponsors etc. My favorite part was packing and sending the signed photos of the organizer (me) that people could buy in the shop. I had to send more than 30 envelopes worldwide!</p>
@@ -114,14 +127,35 @@ try { if (localStorage.getItem("flowers") === "off") document.documentElement.cl
       <h2>It's over now</h2>
       <p>Thank you to all the builders that shipped projects, the reviewers and the helpers (my beloved teams), and to seba and barnav, our Hack Club official sponsors!</p>
       <p>Everything is still on <a href="https://github.com/hackclub/pixl" class="projects-link" target="_blank" rel="noopener noreferrer">the repo</a> under the MIT license, so if you want to run your own YSWS, go take what you need in it.</p>
+        </div>
+      </div>
+
+      <nav class="project-next" aria-label="Other projects">
+        <a href="../../projects/">Back to projects</a>
+        <a href="../perdican/">Perdican <svg class="arrow" viewBox="0 0 64 40" aria-hidden="true"><path d="M4 21.500c17-2.300 34 1.200 54-.9M42.500 5.800c4 6 9.300 10.300 16 14.300-6.700 3.600-12.400 8.300-16.800 14.600"/></svg></a>
+      </nav>
     </main>
 
-    <img src="../../images/illustrations/blue-flower.webp" alt="blue pastel flower" class="flower blue-flower" />
-    <img src="../../images/illustrations/multicolor flower 2.webp" alt="multicolor pastel flower" class="flower multicolor-flower2" />
-
-    <script src="../../js/script.js?v=3"></script>
-    <footer class="pagering-footer">
-      <span id="commit-info" class="commit-info">Loading last commit...</span>
+    <footer class="site-footer">
+      <p class="footer-contact"><a href="../../contact/">Need to contact me for any reason? Go ahead, I'm always free to answer!</a></p>
+      <p class="footer-links">
+        <a href="https://github.com/gabouin" class="projects-link" target="_blank" rel="noopener noreferrer">Github</a>
+        <a href="https://instagram.com/gabin.tvr_" class="photos-link" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </p>
+      <p id="commit-info" class="commit-info"></p>
+      <div class="garden" aria-hidden="true">
+        <span class="plant" style="--x: 4%; --h: 120px; --size: 84px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c-9 40 10 70 2 112s-8 60-3 88"/></svg><img src="../../images/illustrations/flower-daisy.webp" alt="" loading="lazy" draggable="false" /></span>
+        <span class="plant plant-extra" style="--x: 12%; --h: 190px; --size: 96px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c10 46-8 74-1 116s7 56 1 84"/></svg><img src="../../images/illustrations/flower-blue.webp" alt="" loading="lazy" draggable="false" /></span>
+        <span class="plant" style="--x: 21%; --h: 100px; --size: 80px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c-4 30-12 62 0 100s4 70 0 100"/></svg><img src="../../images/illustrations/flower-petals.webp" alt="" loading="lazy" draggable="false" /></span>
+        <span class="plant plant-extra" style="--x: 30%; --h: 230px; --size: 104px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c-9 40 10 70 2 112s-8 60-3 88"/></svg><img src="../../images/illustrations/flower-pink.webp" alt="" loading="lazy" draggable="false" /></span>
+        <span class="plant" style="--x: 39%; --h: 140px; --size: 92px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c10 46-8 74-1 116s7 56 1 84"/></svg><img src="../../images/illustrations/flower-yellow.webp" alt="" loading="lazy" draggable="false" /></span>
+        <span class="plant plant-extra" style="--x: 49%; --h: 200px; --size: 88px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c-4 30-12 62 0 100s4 70 0 100"/></svg><img src="../../images/illustrations/flower-daisy.webp" alt="" loading="lazy" draggable="false" /></span>
+        <span class="plant" style="--x: 58%; --h: 110px; --size: 80px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c-9 40 10 70 2 112s-8 60-3 88"/></svg><img src="../../images/illustrations/flower-blue.webp" alt="" loading="lazy" draggable="false" /></span>
+        <span class="plant plant-extra" style="--x: 67%; --h: 180px; --size: 92px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c10 46-8 74-1 116s7 56 1 84"/></svg><img src="../../images/illustrations/flower-petals.webp" alt="" loading="lazy" draggable="false" /></span>
+        <span class="plant" style="--x: 76%; --h: 130px; --size: 86px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c-4 30-12 62 0 100s4 70 0 100"/></svg><img src="../../images/illustrations/flower-pink.webp" alt="" loading="lazy" draggable="false" /></span>
+        <span class="plant plant-extra" style="--x: 85%; --h: 220px; --size: 100px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c-9 40 10 70 2 112s-8 60-3 88"/></svg><img src="../../images/illustrations/flower-yellow.webp" alt="" loading="lazy" draggable="false" /></span>
+        <span class="plant" style="--x: 94%; --h: 120px; --size: 78px"><svg viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 0c10 46-8 74-1 116s7 56 1 84"/></svg><img src="../../images/illustrations/flower-daisy.webp" alt="" loading="lazy" draggable="false" /></span>
+      </div>
     </footer>
   </body>
 </html>
