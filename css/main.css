@@ -1308,6 +1308,19 @@ body.blog-page {
   text-underline-offset: 2px;
 }
 
+/* the link covers the whole box, only the two buttons stay above it */
+.project-card { position: relative; }
+#page-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+#demo-link,
+#repo-link {
+  position: relative;
+  z-index: 1;
+}
+
 #page-link:hover {
   text-decoration: underline wavy;
   text-decoration-color: #d4f3ff;
