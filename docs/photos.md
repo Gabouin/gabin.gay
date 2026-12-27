@@ -1,6 +1,6 @@
 # The photo gallery
 
-How to add photos to `pages/photos.html`, and how to set up the downloads.
+How to add photos to the photos page (`photos/index.html`), and how to set up the downloads.
 
 ## Every day
 

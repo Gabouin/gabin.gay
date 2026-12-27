@@ -320,7 +320,7 @@ async function readJson(req) {
   return JSON.parse(text || '{}');
 }
 
-const PUBLIC = /^(index\.html|favicon\.ico|apple-touch-icon\.png|(pages|css|js|fonts|images)\/.+)$/;
+const PUBLIC = /^(index\.html|favicon\.ico|apple-touch-icon\.png|(projects|photos|role|blog|contact|pages|css|js|fonts|images)\/.+)$/;
 
 async function handle(req, res) {
   res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -348,7 +348,9 @@ async function handle(req, res) {
   let file = null;
   if (address.startsWith('/web/')) file = inside(PATHS.web, address.slice(5));
   if (address.startsWith('/preview/')) {
-    const wanted = path.posix.normalize(address.slice(9));
+    let wanted = path.posix.normalize(address.slice(9));
+    if (wanted === './' || wanted === '.') wanted = 'index.html';
+    else if (wanted.endsWith('/')) wanted += 'index.html';
     if (PUBLIC.test(wanted)) file = inside(PATHS.root, wanted);
   }
   if (!file) { res.writeHead(404); res.end('Not found'); return; }

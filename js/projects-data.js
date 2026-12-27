@@ -6,7 +6,7 @@ const projects = [
     video: "../images/projects/perdican.mp4",
     demo: "https://www.youtube.com/watch?v=C2K3zAZ9T1s",
     repo: "https://github.com/gabouin/perdican",
-    page: "projects-pages/perdican.html",
+    page: "perdican/",
     hackatime: ["APX Devboard", "perdican-V1", "perdican-v1", "perdican-firmware"],
   },
   {
@@ -15,7 +15,7 @@ const projects = [
     image: "../images/projects/pixl.webp",
     demo: "https://pixl.hackclub.com/",
     repo: "https://github.com/hackclub/pixl",
-    page: "projects-pages/pixl.html",
+    page: "pixl/",
     hackatime: ["pixl", "Pixl", "Pixl-v2", "pixorpheus"],
 
   },
@@ -25,7 +25,7 @@ const projects = [
     image: "../images/projects/rcplane1.webp",
     demo: "https://www.youtube.com/watch?v=zryhsQqn61E",
     repo: "https://github.com/Gabouin/RC-PLANE-V2",
-    // page: "projects-pages/rcplane.html", (not written yet)
+    // page: "rcplane/", (not written yet)
     hackatime: null,
   },
   {

@@ -3,7 +3,7 @@ const path = require('path');
 const { marked } = require('marked');
 
 const rootDir = path.resolve(__dirname, '..');
-const postsDir = path.join(rootDir, 'pages', 'posts');
+const blogDir = path.join(rootDir, 'blog');
 
 function getTitle(markdown, fallback) {
   const match = markdown.match(/^#\s+(.+)$/m);
@@ -31,8 +31,8 @@ function renderPostPage(title, html) {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${title}</title>
-    <link rel="stylesheet" href="../../css/main.css" />
-    <script src="../../js/script.js" defer></script>
+    <link rel="stylesheet" href="../../css/main.css?v=13" />
+    <script src="../../js/script.js?v=3" defer></script>
     <style>
       :root {
         --blue: #d4f3ff;
@@ -271,11 +271,11 @@ function renderPostPage(title, html) {
     <div id="header">
       <nav class="navbar">
         <ul>
-          <li><a href="../../index.html">Gabin</a></li>
-          <li><a href="../projects.html">Projects</a></li>
-          <li><a href="../photos.html">Photos</a></li>
-          <li><a href="../role.html">Experience</a></li>
-          <li><a href="../blog.html" class="active">Blog</a></li>
+          <li><a href="../../">Gabin</a></li>
+          <li><a href="../../projects/">Projects</a></li>
+          <li><a href="../../photos/">Photos</a></li>
+          <li><a href="../../role/">Experience</a></li>
+          <li><a href="../../blog/" class="active">Blog</a></li>
         </ul>
       </nav>
       <nav class="toggle-no-flower">
@@ -290,7 +290,7 @@ function renderPostPage(title, html) {
     </div>
 
     <main class="article-shell">
-      <a class="back-link" href="../blog.html">← Back to blog</a>
+      <a class="back-link" href="../../blog/">← Back to blog</a>
       <h1>${escapeHtml(title)}</h1>
       ${html}
     </main>
@@ -298,23 +298,22 @@ function renderPostPage(title, html) {
 </html>`;
 }
 
-const files = fs.readdirSync(postsDir)
-  .filter((file) => file.endsWith('.md'))
+// One folder per article: blog/<name>/article.md becomes blog/<name>/index.html
+const names = fs.readdirSync(blogDir)
+  .filter((name) => fs.existsSync(path.join(blogDir, name, 'article.md')))
   .sort();
 
-for (const file of files) {
-  const sourcePath = path.join(postsDir, file);
-  const markdown = fs.readFileSync(sourcePath, 'utf8');
-  const title = getTitle(markdown, file.replace(/\.md$/, ''));
+for (const name of names) {
+  const markdown = fs.readFileSync(path.join(blogDir, name, 'article.md'), 'utf8');
+  const title = getTitle(markdown, name);
   const body = stripFirstH1(markdown);
   const html = marked.parse(body, {
     breaks: true,
     gfm: true,
   });
-  const outputPath = path.join(postsDir, file.replace(/\.md$/, '.html'));
-  const finalHtml = renderPostPage(title, html);
-  fs.writeFileSync(outputPath, finalHtml, 'utf8');
+  const outputPath = path.join(blogDir, name, 'index.html');
+  fs.writeFileSync(outputPath, renderPostPage(title, html), 'utf8');
   console.log(`Generated ${path.relative(rootDir, outputPath)}`);
 }
 
-console.log(`Done. Generated ${files.length} article(s).`);
+console.log(`Done. Generated ${names.length} article(s).`);

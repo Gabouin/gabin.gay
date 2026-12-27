@@ -79,7 +79,7 @@ git checkout -b idea/guestbook-box
 ```
 
 ### 4. Make your changes
-No build step needed — just open the `.html` files in your browser to test. Check your change at desktop width, tablet width (≤1024px) and phone width (≤600px).
+No build step needed — run `python3 -m http.server 8000` in the repo and open `http://localhost:8000` to test. Check your change at desktop width, tablet width (≤1024px) and phone width (≤600px).
 
 ### 5. Commit your changes
 ```bash

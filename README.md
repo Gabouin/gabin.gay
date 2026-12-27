@@ -71,13 +71,13 @@ Then open [http://localhost:8000/](http://localhost:8000/) in your browser. Use 
 
 ### Building the blog
 
-Blog posts are written in Markdown in `pages/posts/*.md`. To turn them into HTML:
+Each blog post has its own folder, with the text in `blog/<name>/article.md`. To turn them into HTML:
 
 ```sh
 npm run build
 ```
 
-This generates a `.html` file next to each `.md` file.
+This generates the `index.html` next to each `article.md`.
 
 ### Adding photos
 
@@ -90,10 +90,10 @@ This opens a small local admin to add, sort and publish photos. The full guide i
 ## Pages
 
 - `index.html` home page, with the animated boxes
-- `projects.html` my hardware and software projects
-- `photos.html` my analog photography gallery
-- `role.html` my experience at Hack Club and outside of it
-- `blog.html` small page with my past articles
+- `projects/index.html` my hardware and software projects
+- `photos/index.html` my analog photography gallery
+- `role/index.html` my experience at Hack Club and outside of it
+- `blog/index.html` small page with my past articles
 
 ## Screenshots
 
@@ -117,9 +117,10 @@ This opens a small local admin to add, sort and publish photos. The full guide i
 ## Repository Structure
 
 - `index.html` the home page (kept at the root so GitHub Pages serves it)
-- `pages/` the other pages (`projects`, `photos`, `role`, `blog`, `contact`)
-- `pages/posts/` blog articles: Markdown sources (`.md`) and the HTML generated from them
-- `pages/projects-pages/` one detail page per project
+- `projects/`, `photos/`, `role/`, `blog/`, `contact/` the other pages, one folder with an `index.html` each, so the address is `gabin.gay/role`
+- `blog/<name>/` one folder per article: the Markdown source (`article.md`) and the HTML generated from it
+- `projects/<name>/` one detail page per project
+- `pages/` only redirects, so the old addresses still work
 - `css/main.css` the single stylesheet for the whole site
 - `js/` scripts: `script.js` (shared behaviour), `projects.js` and `projects-data.js` (projects page), `photos.js` and `photos-data.js` (photos page), `build.js` (Markdown to HTML for the blog)
 - `tools/photos/` the local photo admin, the site itself never uses it
