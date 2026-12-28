@@ -60,6 +60,7 @@ const photos = [
     film: "Kodak Gold 200 film simulation",
     width: 4160,
     height: 6240,
+    original: "red-hibiscus.jpg",
   },
   {
     id: "under-saint-leus-bridge",

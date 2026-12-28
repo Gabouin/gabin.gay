@@ -259,3 +259,62 @@ toggle.addEventListener("click", () => {
 
 // Also after Back, when the browser brings a page back as it was left.
 window.addEventListener("pageshow", () => setFlowersHidden(flowersHidden()));
+
+// The small summary on the side of the project pages and the articles. It is made
+// from the titles of the page, so there is nothing to change here for a new page.
+function addSummary() {
+  const text = document.querySelector(".project-text, .article-shell");
+  const titles = text ? [...text.querySelectorAll("h2, h3")] : [];
+  if (titles.length < 2) return;
+
+  const nav = document.createElement("nav");
+  const list = document.createElement("ul");
+  nav.className = "summary";
+  nav.setAttribute("aria-label", "On this page");
+  nav.appendChild(list);
+
+  const links = titles.map((el, i) => {
+    if (!el.id) {
+      const id = el.textContent.toLowerCase().replace(/['\u2019]/g, "")
+        .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || `part-${i + 1}`;
+      el.id = document.getElementById(id) ? `${id}-${i + 1}` : id;
+    }
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    if (el.tagName === "H3") item.className = "summary-small";
+    link.href = `#${el.id}`;
+    link.textContent = el.textContent;
+    item.appendChild(link);
+    list.appendChild(item);
+    return link;
+  });
+
+  text.before(nav);
+  document.body.classList.add("has-summary");
+
+  // Underlines the title of the part being read. After a click it's the clicked one,
+  // until the next scroll: the last parts can be too short to reach the top.
+  let clicked = -1;
+  function showCurrent() {
+    const root = document.documentElement;
+    let current = titles.findLastIndex((el) => el.getBoundingClientRect().top < innerHeight * 0.35);
+    if (scrollY > 0 && scrollY + innerHeight >= root.scrollHeight - 2) current = titles.length - 1;
+    if (clicked >= 0) current = clicked;
+    links.forEach((link, i) => {
+      if (i === current) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  links.forEach((link, i) => link.addEventListener("click", () => { clicked = i; showCurrent(); }));
+  for (const type of ["wheel", "touchmove", "keydown", "pointerdown"]) {
+    window.addEventListener(type, () => { clicked = -1; }, { passive: true });
+  }
+  window.addEventListener("scroll", showCurrent, { passive: true });
+  window.addEventListener("resize", showCurrent);
+  showCurrent();
+
+  // A link to one part (.../pixl/#the-story): its title only got its name just now.
+  const target = titles.find((el) => `#${el.id}` === location.hash);
+  if (target) target.scrollIntoView();
+}
+addSummary();

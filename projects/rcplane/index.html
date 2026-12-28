@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="icon" href="../../favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="keywords"
+      content="Gabin, Tavernier, RC plane, 3D printing, Foaming PLA, KiCad, Hardware, Hack Club"
+    />
+    <meta
+      name="description"
+      content="My second RC plane, 3D printed this time: 120 cm of wingspan for 720 grams. Here is how it's made !"
+    />
+    <title>APX RC plane V2 - Project</title>
+    <script>
+      // Flowers turned off on another page: hide them before they show.
+      try { if (localStorage.getItem("flowers") === "off") document.documentElement.classList.add("images-hidden"); } catch {}
+    </script>
+    <link rel="stylesheet" href="../../css/main.css?v=14" />
+  </head>
+  <body class="project-page">
+      <div id="header">
+        <nav class="navbar">
+          <ul>
+            <li><a href="../../">Gabin</a></li>
+            <li><a href="../../projects/" class="active">Projects</a></li>
+            <li><a href="../../photos/">Photos</a></li>
+            <li><a href="../../role/">Experience</a></li>
+            <li><a href="../../blog/">Blog</a></li>
+          </ul>
+        </nav>
+        <nav class="toggle-no-flower">
+            <button id="ImgToggle" class="toggle-flower">
+                <img src="../../images/illustrations/no-flower.webp" alt="no flower btn">
+            </button>
+        </nav>
+        <div class="btns">
+          <a href="https://github.com/gabouin" class="github-link" target="_blank" rel="noopener noreferrer">Github </a>
+          <a href="https://instagram.com/gabin.tvr_" class="instagram-link" target="_blank" rel="noopener noreferrer">Instagram </a>
+        </div>
+      </div>
+
+    <main class="project-text">
+      <a class="project-back" href="../../projects/">Back to projects</a>
+      <h1>APX RC PLANE V2</h1>
+      <p>This is my second RC plane, and this one is fully 3D printed! It has a wingspan of 120 cm, it weighs 720 grams and it's controlled on 3 axis. The first one was made of styrofoam and flew for 30 seconds on its best try lmfao, so there was some room for improvement.</p>
+      <p class="project-text-links">
+        <a href="https://www.youtube.com/watch?v=zryhsQqn61E" class="photos-link" target="_blank" rel="noopener noreferrer">Watch the demo</a>
+        <a href="https://github.com/Gabouin/RC-PLANE-V2" class="projects-link" target="_blank" rel="noopener noreferrer">Github repo</a>
+      </p>
+
+      <img class="project-video" src="../../images/projects/rcplane1.webp" width="910" height="836" alt="The grey 3D printed plane held up in the air, seen from above" />
+
+      <table class="project-specs">
+        <tr><th>Wingspan</th><td>120 cm</td></tr>
+        <tr><th>Weight</th><td>720 g</td></tr>
+        <tr><th>Max speed</th><td>80 km/h</td></tr>
+        <tr><th>Material</th><td>foaming PLA</td></tr>
+        <tr><th>Motor</th><td>2200KV brushless, with a 30A ESC</td></tr>
+        <tr><th>Battery</th><td>3S LiPo, 1000 mAh</td></tr>
+        <tr><th>Radio</th><td>2.4 GHz, 6 channels</td></tr>
+      </table>
+
+      <h2>First there was the V1</h2>
+      <p>I started <a href="https://github.com/Gabouin/APX-RC-PLANE" class="projects-link" target="_blank" rel="noopener noreferrer">the V1</a> in December 2025. I needed styrofoam sheets of 6 mm, but I live in Reunion Island and it was impossible to find some here. So I bought a block of 60 mm and cut it into slices with a hand saw. Don't do that.</p>
+      <p>Then I tried to paint it. The red paint spilled everywhere, so I covered it with tape, and it ended up looking like a circus plane.</p>
+      <div class="project-pair">
+        <img src="../../images/projects/rcplane/v1.webp" width="414" height="464" loading="lazy" alt="The V1, a white styrofoam plane with red stripes on its yellow wings" />
+        <img src="../../images/projects/rcplane/v1-inside.webp" width="412" height="268" loading="lazy" alt="The electronics of the V1 squeezed inside of the styrofoam body" />
+      </div>
+      <p>When I brought it to a model flying field, two people from the club looked at it and told me it couldn't fly like that. The center of gravity was wrong, so I moved the battery to the front and removed the camera. After that it did fly! Not for long, but <a href="https://youtube.com/shorts/v7-GCenTMmM" class="photos-link" target="_blank" rel="noopener noreferrer">there's a video</a> to prove it.</p>
+
+      <h2>A plane made of plastic</h2>
+      <p>The problem with 3D printing a plane is that plastic is heavy, and a heavy plane needs to go faster just to stay in the air. That's why I used foaming PLA: it's a filament that expands when it gets hot in the nozzle, a bit like a cake in the oven. You get a part of the same size with way less plastic in it, so it's a lot lighter.</p>
+      <p>I started with the wing. It's too long to fit on a printer in one piece, so it's printed in sections and then they're glued together, you can see the lines between them if you look closely.</p>
+      <div class="project-pair">
+        <img src="../../images/projects/rcplane/wing-floor.webp" width="513" height="830" loading="lazy" alt="The full printed wing on the floor, without its ailerons" />
+        <img src="../../images/projects/rcplane/wing-desk.webp" width="513" height="830" loading="lazy" alt="The wing seen from its tip, in front of a very messy desk" />
+      </div>
+      <p>(please don't look at my desk)</p>
+      <p>The wing isn't glued to the body, it's held by the black elastic you can see on top. It means I can take it off to carry the plane, which is quite useful when it's 120 cm wide.</p>
+      <div class="project-pair">
+        <img src="../../images/projects/rcplane/behind.webp" width="1000" height="1000" loading="lazy" alt="The plane seen from behind, with the elastic holding the wing" />
+        <img src="../../images/projects/rcplane/side.webp" width="1000" height="1000" loading="lazy" alt="The nose of the plane seen from the side, under the wing" />
+      </div>
+
+      <h2>How do you steer it?</h2>
+      <p>3 axis means that I can turn the plane in the 3 possible directions:</p>
+      <ul>
+        <li>Roll: the ailerons, the white parts at the back of the wing. One goes up, the other goes down, and the plane leans to one side.</li>
+        <li>Pitch: the elevator, on the horizontal part of the tail. It makes the nose go up or down.</li>
+        <li>Yaw: the rudder, on the vertical part of the tail. It turns the nose left or right, like on a boat.</li>
+      </ul>
+      <p>Small servo motors move all of this. The receiver has 6 channels: one for the motor and three for the servos, so there are 2 left to add something later. For the V1 I had designed a small door that opens to drop parachutes, just saying.</p>
+
+      <h2>The electronics</h2>
+      <p>It's pretty simple: the battery powers the ESC (electronic speed controller), and the ESC spins the motor at the speed the receiver asks for. The servos are plugged straight into the receiver.</p>
+      <a href="../../images/projects/rcplane/schematic.webp" target="_blank" rel="noopener"><img class="project-video" src="../../images/projects/rcplane/schematic.webp" width="1155" height="698" loading="lazy" alt="The wiring diagram in KiCad: the battery, the ESC, the motor, the receiver and 3 servos. Click to see it bigger" /></a>
+      <p>I made this diagram in KiCad for the V1 and the wiring is still the same. The only thing that changed is the motor: it says 1000KV on it, but the V2 has a 2200KV.</p>
+      <p>KV has nothing to do with kilovolts by the way, it's the number of turns per minute the motor does for each volt you give it (without a propeller on it). With a 3S battery, which is 11.1 volts, that's around 24,400 turns per minute instead of 11,100 on the V1.</p>
+
+      <h2>Want to see more?</h2>
+      <p>I show the plane in <a href="https://www.youtube.com/watch?v=zryhsQqn61E" class="photos-link" target="_blank" rel="noopener noreferrer">the demo video</a>, it's 2 minutes long. The wiring and the list of parts are on <a href="https://github.com/Gabouin/RC-PLANE-V2" class="projects-link" target="_blank" rel="noopener noreferrer">the repo</a>, and if you want to read all the struggles of the V1, I wrote <a href="https://github.com/Gabouin/APX-RC-PLANE/blob/main/journal.md" class="hc-link" target="_blank" rel="noopener noreferrer">a journal</a> while I was building it.</p>
+    </main>
+
+    <img src="../../images/illustrations/blue-flower.webp" alt="blue pastel flower" class="flower blue-flower" />
+    <img src="../../images/illustrations/multicolor flower 2.webp" alt="multicolor pastel flower" class="flower multicolor-flower2" />
+    <img src="../../images/illustrations/pink-flower.png" alt="pink pastel flower" class="flower pink-flower" />
+    <img src="../../images/illustrations/yellow-flower.png" alt="yellow pastel flower" class="flower yellow-flower" />
+    <img src="../../images/illustrations/multicolor flower.png" alt="multicolor pastel flower" class="flower multicolor-flower" />
+
+    <script src="../../js/script.js?v=4"></script>
+    <footer class="pagering-footer">
+      <span id="commit-info" class="commit-info">Loading last commit...</span>
+    </footer>
+  </body>
+</html>

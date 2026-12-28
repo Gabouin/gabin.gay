@@ -1184,40 +1184,107 @@ body.blog-page {
   height: auto;
 }
 
-.home-page .pink-flower { top: 620px; right: 450px;}
-.home-page .blue-flower { top: 30px; right: 270px;}
-.home-page .yellow-flower { top: 80%; left: 10px;}
-.home-page .multicolor-flower { top: 125px; left: 650px;}
-.home-page .multicolor-flower2 { top: 84%; left: 200px;}
+/* where the flowers start: 5 on a page, from the top to the bottom, where there is
+   no text at that screen size */
+.home-page .blue-flower { top: 4%; left: 74%; }
+.home-page .multicolor-flower { top: 8%; left: 47%; }
+.home-page .multicolor-flower2 { top: 70%; left: 50%; }
+.home-page .pink-flower { top: 77%; left: 88%; }
+.home-page .yellow-flower { top: 86%; left: 8%; }
+
+.projects-page .blue-flower { top: 5%; left: 88%; }
+.projects-page .multicolor-flower2 { top: 22%; left: 3%; }
+.projects-page .pink-flower { top: 42%; left: 86%; }
+.projects-page .yellow-flower { top: 62%; left: 5%; }
+.projects-page .multicolor-flower { top: 85%; left: 75%; }
+
+.project-page .blue-flower { top: 3%; left: 86%; }
+.project-page .yellow-flower { top: 24%; left: 8%; }
+.project-page .pink-flower { top: 45%; left: 85%; }
+.project-page .multicolor-flower2 { top: 67%; left: 8%; }
+.project-page .multicolor-flower { top: 88%; left: 86%; }
+
+.gallery-page .yellow-flower { top: 9%; left: 3%; }
+.gallery-page .blue-flower2 { top: 14%; left: 91%; }
+.gallery-page .pink-flower { top: 67%; left: 3%; }
+.gallery-page .multicolor-flower3 { top: 76%; left: 86%; }
+.gallery-page .multicolor-flower4 { top: 89%; left: 34%; }
+
+.role-page .blue-flower { top: 8%; left: 88%; }
+.role-page .yellow-flower { top: 28%; left: 3%; }
+.role-page .multicolor-flower { top: 50%; left: 85%; }
+.role-page .pink-flower2 { top: 70%; left: 5%; }
+.role-page .multicolor-flower3 { top: 88%; left: 79%; }
+
+.blog-page .blue-flower { top: 8%; left: 87%; }
+.blog-page .multicolor-flower { top: 19.5%; left: 59%; }
+.blog-page .yellow-flower { top: 56%; left: 2%; }
+.blog-page .pink-flower { top: 66%; left: 81%; }
+.blog-page .multicolor-flower2 { top: 85%; left: 36%; }
+
 @media screen and (min-width: 1800px) {
-  .home-page .multicolor-flower { left: 45.5%; }
+  .home-page .multicolor-flower { top: 5%; left: 43%; }
 }
-
-.photo-page .yellow-flower {top: 10%;  left: 2%;}
-.photo-page .blue-flower {top: 9%;  right: 3%;}
-.photo-page .multicolor-flower {top: 18%; left: 40%;}
-.photo-page .pink-flower {top: 28%; right: 2%;}
-.photo-page .multicolor-flower2 {top: 38%; left: 8%;}
-.photo-page .blue-flower2 {top: 48%; right: 30%;}
-.photo-page .yellow-flower2 {top: 58%; left: 55%;}
-.photo-page .pink-flower2 {top: 78%; left: 1%; }
-.photo-page .multicolor-flower3 {top: 80%; right: 6%;}
-.photo-page .multicolor-flower4 {top: 88%; left: 20%;}
-
-
-.projects-page .pink-flower { top: 620px; right: 450px;}
-.projects-page .blue-flower { top: 30px; right: 270px;}
-.projects-page .yellow-flower { top: 60px; left: 10px;}
-.projects-page .multicolor-flower { top: 125px; left: 650px;}
-.projects-page .multicolor-flower2 { top: 700px; left: 200px;}
-
-.blog-page .pink-flower { top: 620px; right: 450px;}
-.blog-page .blue-flower { top: 30px; right: 270px;}
-.blog-page .yellow-flower { top: 60px; left: 10px;}
-.blog-page .multicolor-flower { top: 125px; left: 650px;}
-.blog-page .multicolor-flower2 { top: 700px; left: 200px;}
-
-
+@media screen and (min-width: 1025px) and (max-width: 1300px) {
+  .home-page .blue-flower { top: 7%; left: 69%; }
+  .home-page .multicolor-flower { top: 87%; left: 30%; }
+  .home-page .multicolor-flower2 { top: 70%; left: 52%; }
+  .home-page .yellow-flower { top: 85%; left: 4%; }
+  .projects-page .multicolor-flower2 { top: 26%; left: 1%; }
+  .projects-page .yellow-flower { top: 72.5%; left: 65%; }
+  .project-page .blue-flower { top: 3%; left: 89%; }
+  .project-page .yellow-flower { top: 24%; left: 1%; }
+  .project-page .pink-flower { top: 46.5%; left: 87%; }
+  .project-page .multicolor-flower2 { top: 67%; left: 2%; }
+  .gallery-page .blue-flower2 { top: 11%; left: 87%; }
+  .gallery-page .pink-flower { top: 63%; left: 21%; }
+  .role-page .yellow-flower { top: 28%; left: 1%; }
+  .role-page .pink-flower2 { top: 70%; left: 1%; }
+  .blog-page .yellow-flower { top: 66%; left: 7%; }
+}
+@media screen and (max-width: 1024px) {
+  .home-page .blue-flower { top: 8%; left: 82%; }
+  .home-page .multicolor-flower { top: 30%; left: 3%; }
+  .home-page .multicolor-flower2 { top: 70%; left: 85%; }
+  .home-page .pink-flower { top: 50%; left: 87%; }
+  .home-page .yellow-flower { top: 90%; left: 7%; }
+  .projects-page .multicolor-flower2 { top: 22%; left: 1%; }
+  .projects-page .yellow-flower { top: 51%; left: 1%; }
+  .project-page .blue-flower { top: 2.25%; left: 87%; }
+  .project-page .yellow-flower { top: 23.25%; left: 53%; }
+  .project-page .pink-flower { top: 44.75%; left: 93%; }
+  .project-page .multicolor-flower2 { top: 67%; left: 1%; }
+  .gallery-page .blue-flower2 { top: 11%; left: 87%; }
+  .gallery-page .pink-flower { top: 62%; left: 5%; }
+  .blog-page .blue-flower { top: 8%; left: 85%; }
+  .blog-page .multicolor-flower { top: 20%; left: 87%; }
+  .blog-page .yellow-flower { top: 55%; left: 7%; }
+}
+@media screen and (max-width: 600px) {
+  .home-page .blue-flower { top: 18%; left: 79%; }
+  .home-page .multicolor-flower { top: 27.25%; left: 73%; }
+  .home-page .multicolor-flower2 { top: 65.75%; left: 1%; }
+  .home-page .pink-flower { top: 40.75%; left: 87%; }
+  .projects-page .multicolor-flower2 { top: 22%; left: 5%; }
+  .projects-page .pink-flower { top: 40.75%; left: 87%; }
+  .projects-page .yellow-flower { top: 67.75%; left: 1%; }
+  .projects-page .multicolor-flower { top: 82%; left: 87%; }
+  .project-page .blue-flower { top: 1.75%; left: 87%; }
+  .project-page .yellow-flower { top: 15%; left: 87%; }
+  .project-page .pink-flower { top: 41.75%; left: 87%; }
+  .project-page .multicolor-flower2 { top: 69.75%; left: 87%; }
+  .project-page .multicolor-flower { top: 85.5%; left: 87%; }
+  .gallery-page .yellow-flower { top: 8.75%; left: 5%; }
+  .gallery-page .blue-flower2 { top: 19%; left: 87%; }
+  .gallery-page .pink-flower { top: 61.75%; left: 3%; }
+  .gallery-page .multicolor-flower3 { top: 79.5%; left: 87%; }
+  .gallery-page .multicolor-flower4 { top: 85.5%; left: 41%; }
+  .role-page .blue-flower { top: 4.75%; left: 87%; }
+  .role-page .pink-flower2 { top: 66.5%; left: 77%; }
+  .blog-page .yellow-flower { top: 51%; left: 1%; }
+  .blog-page .pink-flower { top: 67.5%; left: 87%; }
+  .blog-page .multicolor-flower2 { top: 84.5%; left: 19%; }
+}
 
 .flower {
   cursor: grab;
@@ -1633,31 +1700,7 @@ body.blog-page {
     min-height: calc(100vh - 16px);
   }
 
-  /* flowers start on the edges, away from the menu and the text */
   .flower { width: clamp(40px, 6vw, 60px); }
-  .home-page .blue-flower,
-  .projects-page .blue-flower,
-  .blog-page .blue-flower { top: 9%; left: auto; right: 10px; }
-  .home-page .pink-flower,
-  .projects-page .pink-flower,
-  .blog-page .pink-flower { top: 58%; left: auto; right: 10px; }
-  .home-page .yellow-flower,
-  .projects-page .yellow-flower,
-  .blog-page .yellow-flower { top: 9%; left: 6px; right: auto; }
-  .home-page .multicolor-flower,
-  .projects-page .multicolor-flower,
-  .blog-page .multicolor-flower { top: 30%; left: auto; right: 10px; }
-  .home-page .multicolor-flower2,
-  .projects-page .multicolor-flower2,
-  .blog-page .multicolor-flower2 { top: 90%; left: 6px; right: auto; }
-  .photo-page .yellow-flower { top: 9%; left: 6px; }
-  .photo-page .blue-flower { top: 9%; right: 10px; }
-  .photo-page .pink-flower { top: 32%; right: 10px; }
-  .photo-page .blue-flower2 { top: 55%; right: 10px; }
-  .photo-page .pink-flower2 { top: 90%; left: 6px; }
-  .photo-page .multicolor-flower3 { top: 88%; right: 10px; }
-  .photo-page .multicolor-flower4 { top: 90%; left: 6px; }
-
   .pagering-footer {
     position: static;
     margin: auto 0 0;
@@ -1898,10 +1941,6 @@ body.blog-page {
 
   .toggle-flower img { width: 36px; }
 
-  .home-page .yellow-flower { top: 85%; left: auto; right: 10px; }
-  .photo-page:not(.gallery-page) .yellow-flower,
-  .photo-page:not(.gallery-page) .blue-flower { top: 47%; }
-
   p.about {
     font-size: 1.15rem;
     line-height: 1.55;
@@ -2127,6 +2166,7 @@ body.blog-page {
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 .project-video { margin-top: 1.5em; }
+a > .project-video { margin-bottom: 1.2em; }
 .project-photo {
   width: min(520px, 100%);
   margin: 1.5em auto;
@@ -2161,17 +2201,61 @@ body.blog-page {
   font-family: ui-monospace, Menlo, Consolas, monospace;
   font-size: 0.75em;
 }
-.project-page .blue-flower { top: 160px; right: 4%; }
-.project-page .multicolor-flower2 { top: 720px; left: 3%; }
-
-@media screen and (max-width: 1024px) {
-  .project-page .blue-flower { top: 70px; right: 10px; }
-  .project-page .multicolor-flower2 { top: auto; bottom: 60px; left: 6px; }
-}
 @media screen and (max-width: 600px) {
   .project-text { font-size: 1.15em; }
   .project-text h1 { font-size: 2.2em; }
   .project-text h2 { font-size: 1.45em; }
   .project-pair { gap: 8px; }
   .project-text pre { font-size: 0.68em; }
+}
+
+/* the summary on the side of the project pages and the articles (made by js/script.js).
+   Under 1180px there is no room next to the text, so it's hidden */
+.summary { display: none; }
+.has-summary h2,
+.has-summary h3 { scroll-margin-top: 1em; }
+
+@media screen and (min-width: 1180px) {
+  .summary {
+    display: block;
+    position: fixed;
+    top: 130px;
+    left: 30px;
+    z-index: 101; /* the flowers go behind it */
+    width: min(210px, (100vw - 820px) / 2 - 50px);
+    max-height: calc(100vh - 160px);
+    overflow-y: auto;
+    font-size: 0.95em;
+    line-height: 1.35;
+  }
+  .summary ul {
+    margin: 0;
+    padding: 0 0 6px;
+    list-style: none;
+  }
+  .summary li { margin-bottom: 0.8em; }
+  .summary .summary-small { padding-left: 1em; }
+  .summary a {
+    color: rgb(95, 95, 95);
+    text-decoration: none;
+    text-underline-offset: 4px;
+  }
+  .summary a:hover,
+  .summary a[aria-current] {
+    color: black;
+    text-decoration: underline wavy #b0e9ff 2px;
+  }
+  .summary li:nth-child(3n+2) a:hover,
+  .summary li:nth-child(3n+2) a[aria-current] { text-decoration: underline dashed #ffcbf6 2px; }
+  .summary li:nth-child(3n) a:hover,
+  .summary li:nth-child(3n) a[aria-current] { text-decoration: underline wavy #FFCB8F 2px; }
+
+  /* the articles take almost the full width: moved to the right to leave some room */
+  .has-summary .article-shell {
+    max-width: min(80%, 100% - 320px);
+    margin-left: 270px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.summary) { scroll-behavior: smooth; }
 }

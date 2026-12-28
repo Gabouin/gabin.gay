@@ -25,7 +25,7 @@ const projects = [
     image: "../images/projects/rcplane1.webp",
     demo: "https://www.youtube.com/watch?v=zryhsQqn61E",
     repo: "https://github.com/Gabouin/RC-PLANE-V2",
-    // page: "rcplane/", (not written yet)
+    page: "rcplane/",
     hackatime: null,
   },
   {

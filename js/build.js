@@ -31,8 +31,8 @@ function renderPostPage(title, html) {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${title}</title>
-    <link rel="stylesheet" href="../../css/main.css?v=13" />
-    <script src="../../js/script.js?v=3" defer></script>
+    <link rel="stylesheet" href="../../css/main.css?v=14" />
+    <script src="../../js/script.js?v=4" defer></script>
     <style>
       :root {
         --blue: #d4f3ff;
