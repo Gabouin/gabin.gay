@@ -7,7 +7,7 @@
       // Flowers turned off on another page: hide them before they show.
       try { if (localStorage.getItem("flowers") === "off") document.documentElement.classList.add("images-hidden"); } catch {}
     </script>
-    <link rel="stylesheet" href="css/main.css?v=15" />
+    <link rel="stylesheet" href="css/main.css?v=16" />
     <script src="js/script.js?v=5" defer></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -63,48 +63,37 @@
       sky, on Reunion Island&nbsp;!
     </p>
 
-    <div class="grid-container">
-      <a href="role/" class="box box-1" style="grid-area: box-1">
-        <span class="box-label">My Experience</span>
-        <span class="flags-clip">
-          <span class="flag-wrap fw-top"><img src="images/hackclub/flag-orpheus-top.svg" alt="" /></span>
-          <span class="flag-wrap fw-left"><img src="images/hackclub/flag-orpheus-left.svg" alt="" /></span>
-          <span class="flag-wrap fw-right"><img class="flip" src="images/hackclub/flag-orpheus-left.svg" alt="" /></span>
-          <span class="flag-wrap fw-bottom"><img class="flip" src="images/hackclub/flag-orpheus-top.svg" alt="" /></span>
-        </span>
+    <a href="role/" class="home-link home-role">
+      <img src="images/hackclub/flag-orpheus-top.svg" alt="" class="home-flag" />
+      <img src="images/hackclub/flag-orpheus-left.svg" alt="" class="home-flag from-side" />
+      <span class="home-label">My Experience</span>
+    </a>
+    <div class="home-things">
+      <a href="photos/" class="home-link home-photos">
+        <img src="images/photos/papaya-tree-in-my-garden-medium.webp" alt="" class="home-print" style="width: 28cqw; aspect-ratio: 3 / 2; left: 0cqw; top: 14cqw; --turn: -11deg; --x: -2cqw; --y: 3cqw" />
+        <img src="images/photos/albis-theater-medium.webp" alt="" class="home-print" style="width: 18.5cqw; aspect-ratio: 2 / 3; left: 18.5cqw; top: 2.5cqw; --turn: 10deg; --x: 3cqw; --y: -1cqw" />
+        <img src="images/photos/casa-vicens-medium.webp" alt="" class="home-print" style="width: 21cqw; aspect-ratio: 2 / 3; left: 7cqw; top: 0.5cqw; --turn: -3deg; --x: -1cqw; --y: -1cqw" />
+        <span class="home-label">My Pictures</span>
       </a>
-      <a href="blog/" class="box box-2" style="grid-area: box-2">
-        <span class="box-label">My articles</span>
-        <span class="paper paper-left" aria-hidden="true">
-          <span class="news">
-            <span class="news-name">ZESTY NEWS</span>
-            <span class="news-title">Your Hack Club program's channel need to be more active.</span>
-            <span class="news-text">A lot of high quality Hack Club YSWS (You Ship We Ship) programs are facing a real issue in their channel: nobody talks. This shouldn't be taken lightly as message activity creates strong engagement around your program. As I've observed, a 10k users flagship program with 60 percent fewer messages posted in its channel than a 2k users community-orged program will have a noticeably weaker community, which is regrettable for a flagship. As we all know, Hack Club is a place for teenagers to create cool projects and make friends. That's why a strong community will make your program memorable and, in 10 years, these teens will actually talk about Hack Club as a beautiful place, thanks to YOUR program.</span>
-            <span class="news-title">Furries will eventually take over the world</span>
-            <span class="news-soon">Writting in progress :3</span>
-            <span class="news-title">TOP 10 ways to get your YSWS fined $10k</span>
-            <span class="news-soon">Writting in progress :3</span>
+      <a href="projects/" class="home-link home-projects">
+        <img src="images/projects/hackpad-nobg.webp" alt="" style="width: 22cqw; left: 0; top: 14cqw; --turn: -8deg; --x: -3cqw; --y: 1cqw" />
+        <img src="images/projects/pixo-nobg.webp" alt="" style="width: 21cqw; left: 31cqw; top: 4cqw; --x: 1cqw; --y: -1.5cqw" />
+        <img src="images/analog/perdican remove.png" alt="" style="width: 30cqw; left: 10cqw; top: 1cqw; --turn: 4deg; --x: 0cqw; --y: -2cqw" />
+        <span class="home-label">My Projects</span>
+      </a>
+      <a href="blog/" class="home-link home-blog">
+        <span class="home-sheets" aria-hidden="true">
+          <span class="home-paper under"></span>
+          <span class="home-paper front">
+            <span class="paper-name">ZESTY NEWS</span>
+            <span class="paper-big">Your Hack Club program's channel need to be more active.</span>
+            <span class="paper-small">
+              <span>Furries will eventually take over the world</span>
+              <span>TOP 10 ways to get your YSWS fined $10k</span>
+            </span>
           </span>
         </span>
-        <span class="paper paper-right" aria-hidden="true">
-          <span class="news">
-            <span class="news-name">ZESTY NEWS</span>
-            <span class="news-title">Your Hack Club program's channel need to be more active.</span>
-            <span class="news-text">A lot of high quality Hack Club YSWS (You Ship We Ship) programs are facing a real issue in their channel: nobody talks. This shouldn't be taken lightly as message activity creates strong engagement around your program. As I've observed, a 10k users flagship program with 60 percent fewer messages posted in its channel than a 2k users community-orged program will have a noticeably weaker community, which is regrettable for a flagship. As we all know, Hack Club is a place for teenagers to create cool projects and make friends. That's why a strong community will make your program memorable and, in 10 years, these teens will actually talk about Hack Club as a beautiful place, thanks to YOUR program.</span>
-            <span class="news-title">Furries will eventually take over the world</span>
-            <span class="news-soon">Writting in progress :3</span>
-            <span class="news-title">TOP 10 ways to get your YSWS fined $10k</span>
-            <span class="news-soon">Writting in progress :3</span>
-          </span>
-        </span>
-      </a>
-      <a href="photos/" class="box box-3" style="grid-area: box-3">
-        <span class="box-label">My Pictures</span>
-        <div class="box-image"></div>
-      </a>
-      <a href="projects/" class="box box-4" style="grid-area: box-4">
-        <span class="box-label">My Projects</span>
-        <div class="box-image"></div>
+        <span class="home-label">My articles</span>
       </a>
     </div>
     <footer class="pagering-footer">
