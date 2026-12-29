@@ -22,6 +22,28 @@ function escapeHtml(s) {
     .replace(/"/g, '&quot;');
 }
 
+// Gives each title an id, for the links to one part of the article. It's made from the
+// title; to keep the old links working after changing a title, write the old name after
+// it in article.md:   ## My new title {#my-old-title}
+function addIds(html) {
+  const used = new Set();
+  return html.replace(/<h([23])>(.*?)<\/h\1>/g, (all, level, inner) => {
+    const custom = inner.match(/\s*\{#([\w-]+)\}\s*$/);
+    const title = custom ? inner.slice(0, custom.index) : inner;
+    const name = custom ? custom[1] : title
+      .replace(/<[^>]+>/g, '')
+      .replace(/&#39;|&quot;|&amp;|&lt;|&gt;|\u2019/g, (c) => (c === '&#39;' || c === '\u2019' ? '' : ' '))
+      .replace(/'/g, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '') || 'part';
+    let id = name;
+    for (let n = 2; used.has(id); n++) id = `${name}-${n}`;
+    used.add(id);
+    return `<h${level} id="${id}">${title}</h${level}>`;
+  });
+}
+
 function renderPostPage(title, html) {
   return `<!doctype html>
 <html lang="en">
@@ -31,8 +53,8 @@ function renderPostPage(title, html) {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${title}</title>
-    <link rel="stylesheet" href="../../css/main.css?v=14" />
-    <script src="../../js/script.js?v=4" defer></script>
+    <link rel="stylesheet" href="../../css/main.css?v=15" />
+    <script src="../../js/script.js?v=5" defer></script>
     <style>
       :root {
         --blue: #d4f3ff;
@@ -307,10 +329,10 @@ for (const name of names) {
   const markdown = fs.readFileSync(path.join(blogDir, name, 'article.md'), 'utf8');
   const title = getTitle(markdown, name);
   const body = stripFirstH1(markdown);
-  const html = marked.parse(body, {
+  const html = addIds(marked.parse(body, {
     breaks: true,
     gfm: true,
-  });
+  }));
   const outputPath = path.join(blogDir, name, 'index.html');
   fs.writeFileSync(outputPath, renderPostPage(title, html), 'utf8');
   console.log(`Generated ${path.relative(rootDir, outputPath)}`);

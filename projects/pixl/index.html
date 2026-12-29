@@ -18,7 +18,7 @@
 
 try { if (localStorage.getItem("flowers") === "off") document.documentElement.classList.add("images-hidden"); } catch {}
     </script>
-    <link rel="stylesheet" href="../../css/main.css?v=14" />
+    <link rel="stylesheet" href="../../css/main.css?v=15" />
   </head>
   <body class="project-page">
       <div id="header">
@@ -53,7 +53,7 @@ try { if (localStorage.getItem("flowers") === "off") document.documentElement.cl
 
       <img class="project-video" src="../../images/projects/pixl.webp" width="1280" height="1049" alt="The home page of Pixl, with the village of the game behind the logo" />
 
-      <h2>3 months of Pixl</h2>
+      <h2 id="3-months-of-pixl">3 months of Pixl</h2>
       <p>Pixl ran from August 18th to November 20th, 2026. Here are the final numbers: (I'm so proud of this!)</p>
       <table class="project-specs">
         <tr><th>Sign ups</th><td>3,693</td></tr>
@@ -65,7 +65,7 @@ try { if (localStorage.getItem("flowers") === "off") document.documentElement.cl
       <p>That's 15 hours per project on average!</p>
       <p>The score comes from our NPS survey, you can read <a href="https://dash.pixl.hackclub.com/api/nps/share/c57fffb46f11bf6d9e53ea8a4f6ee5a095e808e4ebdbc650d5494ed80c82c130" class="hc-link" target="_blank" rel="noopener noreferrer">the detailed report here</a>.</p>
 
-      <h2>How does it work?</h2>
+      <h2 id="how-does-it-work">How does it work?</h2>
       <p>You create your in-game character and you land on an almost empty island with NPCs to guide you. You can also join lobbies to play with everyone who is connected at the same time as you. The NPCs will talk to you and give you a trial: it's a prompted project that you gotta build for them, with its own special exclusive prize to win, that isn't available in the regular shop.</p>
       <div class="project-pair">
         <img src="../../images/projects/pixl/customise.webp" width="530" height="528" loading="lazy" alt="The menu to choose the skin, hair and clothes of your character" />
@@ -76,13 +76,13 @@ try { if (localStorage.getItem("flowers") === "off") document.documentElement.cl
       <p>When your project is done, you ship it and a reviewer checks it. Then you get between 40 and 60 pixels for each hour you spend on it, and you can buy things with them in the shop (for your information, 10 pixels = $1). A Rasberry 5 is 1900 pixels, so around 45 hours of work.</p>
       <img class="project-video" src="../../images/projects/pixl/shop.webp" width="1247" height="902" loading="lazy" alt="The shop, with a MacBook Air, a Mac Mini, a ROG Ally and a Framework laptop and their prices in pixels" />
 
-      <h2>The story</h2>
+      <h2 id="the-story">The story</h2>
       <p>A long time before Pixl, there was Origin, the greatest digital civilization ever built. Everything its citizens invented went into the same place, a huge type of vault called the Core. It worked perfectly for centuries, until there was too much inventions and technologies in it and the Core couldn't held it anymore, so it exploded.</p>
       <p>That explosion is called the Great Static. In one surge, Origin shattered into a thousand islands, lost in the Void. The survivors couldn't rebuild it alone, so they took their last spacecraft and left to look for help. They ended up finding a small blue planet full of people who build things for fun: the Hack Clubbers!</p>
       <p>Now they call what's left of it Pixl (since the islands became pixelated lol), and that's where you arrive. Each project that gets approved gives some energy to the Core (the Restoration Energy), and everyone fills it together to rebuild it and to restore old technologies from the Core, giving more rewards. When there is enough of it, a new region opens with new NPCs and new trials.</p>
       <img class="project-video" src="../../images/projects/pixl/map.webp" width="1400" height="788" loading="lazy" alt="The map of the game, with its five islands" />
 
-      <h2>What I did on it</h2>
+      <h2 id="what-i-did-on-it">What I did on it</h2>
       <p>As the main organizer I did a bit of everything, and I have around 600 commits on the repo. Here is most of it:</p>
       <ul>
         <li>I fully designed and organized the shop. The same 3D printer doesn't have the same price in the US, in India or in Bangladesh, so every region had its own prices, based on what things really cost there. With the 81 items and the 8 regions, that's 648 prices to check.</li>
@@ -92,7 +92,7 @@ try { if (localStorage.getItem("flowers") === "off") document.documentElement.cl
       </ul>
       <p>For the game itself, it's made in Godot and most of the credit goes to Ridit. The server and the dashboards are in TypeScript.</p>
 
-      <h2>Behind the scenes</h2>
+      <h2 id="behind-the-scenes">Behind the scenes</h2>
       <p>Most of the work on Pixl happened in private Slack channels, so nobody really saw it. I tried to count how much time I spent on it. Only the code was really tracked, the rest is an estimate:</p>
       <table class="project-specs">
         <tr><th>Code</th><td>160 hours, tracked with Hackatime</td></tr>
@@ -106,12 +106,12 @@ try { if (localStorage.getItem("flowers") === "off") document.documentElement.cl
       <p>"The rest" is everything you need to do to keep the program alive: answering in the help channel and in my DMs, writing the announcements, managing the reviewers, hosting community events, calling the sponsors etc. My favorite part was packing and sending the signed photos of the organizer (me) that people could buy in the shop. I had to send more than 30 envelopes worldwide!</p>
       <p>Pixl also ended earlier than planned for different internal reasons. You should check out my article <a href="../../blog/fines/" class="projects-link">"Top 10 ways to get your program fined 5k"</a> about the bad side of pixl. </p>
 
-      <h2>Pixorpheus</h2>
+      <h2 id="pixorpheus">Pixorpheus</h2>
       <p>Pixorpheus (or just Pixo) is my Slack bot i created for Pixl. Its job is to turn the questions of the help channel into tickets, so the team can answer and keep track of all of them.</p>
       <p>But it can also talk with people in threads, remember things about them, pixelate their profile picture and roast them if they ask for it. It also roasts anyone who says they hate Pixl. And when it talks too much, you just have to ask and it shuts up.</p>
       <p>The code is <a href="https://github.com/hackclub/pixl/tree/main/apps/pixorpheus" class="hc-link" target="_blank" rel="noopener noreferrer">in the repo</a> with the rest.</p>
 
-      <h2>It's over now</h2>
+      <h2 id="its-over-now">It's over now</h2>
       <p>Thank you to all the builders that shipped projects, the reviewers and the helpers (my beloved teams), and to seba and barnav, our Hack Club official sponsors!</p>
       <p>Everything is still on <a href="https://github.com/hackclub/pixl" class="projects-link" target="_blank" rel="noopener noreferrer">the repo</a> under the MIT license, so if you want to run your own YSWS, go take what you need in it.</p>
     </main>
@@ -122,7 +122,7 @@ try { if (localStorage.getItem("flowers") === "off") document.documentElement.cl
     <img src="../../images/illustrations/yellow-flower.png" alt="yellow pastel flower" class="flower yellow-flower" />
     <img src="../../images/illustrations/multicolor flower.png" alt="multicolor pastel flower" class="flower multicolor-flower" />
 
-    <script src="../../js/script.js?v=4"></script>
+    <script src="../../js/script.js?v=5"></script>
     <footer class="pagering-footer">
       <span id="commit-info" class="commit-info">Loading last commit...</span>
     </footer>

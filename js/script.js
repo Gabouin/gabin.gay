@@ -260,61 +260,109 @@ toggle.addEventListener("click", () => {
 // Also after Back, when the browser brings a page back as it was left.
 window.addEventListener("pageshow", () => setFlowersHidden(flowersHidden()));
 
-// The small summary on the side of the project pages and the articles. It is made
-// from the titles of the page, so there is nothing to change here for a new page.
+// The summary of the project pages and the articles: on the side of the text, or behind
+// a small button when the screen has no room for it. It is made from the titles of the
+// page, so there is nothing to change here for a new page.
 function addSummary() {
   const text = document.querySelector(".project-text, .article-shell");
-  const titles = text ? [...text.querySelectorAll("h2, h3")] : [];
+  if (!text) return;
+
+  // A title with nothing under it yet is left out, until something is written there.
+  const titles = [...text.querySelectorAll("h2, h3")].filter((el) => {
+    const next = el.nextElementSibling;
+    return next && !(/^H[1-6]$/.test(next.tagName) && next.tagName <= el.tagName);
+  });
   if (titles.length < 2) return;
 
   const nav = document.createElement("nav");
-  const list = document.createElement("ul");
   nav.className = "summary";
   nav.setAttribute("aria-label", "On this page");
-  nav.appendChild(list);
+  nav.innerHTML = `
+    <p class="summary-title">On this page</p>
+    <button class="summary-button" type="button" aria-expanded="false" aria-controls="summary-list">On this page</button>
+    <ul id="summary-list"></ul>`;
+  const button = nav.querySelector("button");
+  const list = nav.querySelector("ul");
 
-  const links = titles.map((el, i) => {
+  function addLink(name, href, small) {
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    link.className = small ? "summary-link summary-small" : "summary-link";
+    link.href = href;
+    link.textContent = name;
+    item.appendChild(link);
+    list.appendChild(item);
+    return link;
+  }
+
+  // The first link is for what comes before the first title: it goes back to the top.
+  const links = [addLink("Intro", "#top")];
+  titles.forEach((el, i) => {
+    // The name used in the links to this part. It's written in the page (id="..."), so
+    // the title can change without breaking them. Without it, it's made from the title.
     if (!el.id) {
       const id = el.textContent.toLowerCase().replace(/['\u2019]/g, "")
         .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || `part-${i + 1}`;
       el.id = document.getElementById(id) ? `${id}-${i + 1}` : id;
     }
-    const item = document.createElement("li");
-    const link = document.createElement("a");
-    if (el.tagName === "H3") item.className = "summary-small";
-    link.href = `#${el.id}`;
-    link.textContent = el.textContent;
-    item.appendChild(link);
-    list.appendChild(item);
-    return link;
+    links.push(addLink(el.textContent, `#${el.id}`, el.tagName === "H3"));
   });
 
-  text.before(nav);
+  text.prepend(nav);
   document.body.classList.add("has-summary");
 
-  // Underlines the title of the part being read. After a click it's the clicked one,
-  // until the next scroll: the last parts can be too short to reach the top.
+  // Colours the part being read: the last title above a line at 35% of the screen. In the
+  // last screen of the page this line goes down to the bottom, because the last titles
+  // can't go up to it. After a click it's the clicked part, until the next scroll.
   let clicked = -1;
   function showCurrent() {
-    const root = document.documentElement;
-    let current = titles.findLastIndex((el) => el.getBoundingClientRect().top < innerHeight * 0.35);
-    if (scrollY > 0 && scrollY + innerHeight >= root.scrollHeight - 2) current = titles.length - 1;
+    const left = document.documentElement.scrollHeight - innerHeight - scrollY;
+    const line = Math.max(innerHeight * 0.35, innerHeight - Math.max(left, 0));
+    let current = titles.filter((el) => el.getBoundingClientRect().top < line).length;
+    if (scrollY <= 0) current = 0;
     if (clicked >= 0) current = clicked;
     links.forEach((link, i) => {
       if (i === current) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
     });
   }
-  links.forEach((link, i) => link.addEventListener("click", () => { clicked = i; showCurrent(); }));
+
+  function openList(open) {
+    nav.classList.toggle("open", open);
+    button.setAttribute("aria-expanded", String(open));
+  }
+
+  links.forEach((link, i) => link.addEventListener("click", (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    clicked = i;
+    openList(false);
+    showCurrent();
+  }));
   for (const type of ["wheel", "touchmove", "keydown", "pointerdown"]) {
     window.addEventListener(type, () => { clicked = -1; }, { passive: true });
   }
+  // Back and Forward: the clicked part isn't the one on the screen anymore.
+  window.addEventListener("popstate", () => {
+    if (clicked >= 0 && links[clicked].hash !== location.hash) clicked = -1;
+    showCurrent();
+  });
   window.addEventListener("scroll", showCurrent, { passive: true });
   window.addEventListener("resize", showCurrent);
-  showCurrent();
 
-  // A link to one part (.../pixl/#the-story): its title only got its name just now.
-  const target = titles.find((el) => `#${el.id}` === location.hash);
-  if (target) target.scrollIntoView();
+  button.addEventListener("click", () => openList(!nav.classList.contains("open")));
+  document.addEventListener("click", (e) => { if (!nav.contains(e.target)) openList(false); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !nav.classList.contains("open")) return;
+    openList(false);
+    button.focus();
+  });
+
+  // The page was opened with a link to one part (.../pixl/#the-story).
+  const target = titles.findIndex((el) => `#${el.id}` === location.hash);
+  if (target >= 0) {
+    clicked = target + 1;
+    titles[target].scrollIntoView({ behavior: "instant" });
+  }
+  showCurrent();
 }
 addSummary();
